@@ -1,0 +1,3493 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VerseVantage — The Scholar's Poetic Compass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,900;1,400;1,700&family=IM+Fell+English:ital@0;1&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5efe3;
+    --parchment: #ede3d0;
+    --warm-beige: #d9c9a8;
+    --burnt-sienna: #8b4513;
+    --dark-oak: #3d1f0a;
+    --ink: #1a0f05;
+    --gothic-purple: #2d1b3d;
+    --aged-gold: #c9a84c;
+    --rust: #7a3b1e;
+    --sage: #4a5e4a;
+    --faded-rose: #9b6b6b;
+    --charcoal: #2c2320;
+    --shadow: rgba(26,15,5,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: 'Crimson Text', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── TEXTURE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.6;
+  }
+
+  /* ─── NAVIGATION ─── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--dark-oak);
+    border-bottom: 2px solid var(--aged-gold);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--aged-gold);
+    letter-spacing: 0.02em;
+    text-shadow: 0 0 20px rgba(201,168,76,0.3);
+    cursor: pointer;
+  }
+
+  .nav-logo span {
+    color: var(--cream);
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--warm-beige);
+    text-decoration: none;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--aged-gold);
+    transition: width 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--aged-gold); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .btn-outline {
+    border: 1px solid var(--aged-gold);
+    color: var(--aged-gold);
+    background: transparent;
+    padding: 0.4rem 1.2rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-transform: uppercase;
+  }
+
+  .btn-outline:hover {
+    background: var(--aged-gold);
+    color: var(--dark-oak);
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 92vh;
+    background: linear-gradient(160deg, var(--dark-oak) 0%, var(--gothic-purple) 50%, var(--rust) 100%);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    overflow: hidden;
+  }
+
+  .hero-bg-text {
+    position: absolute;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(8rem, 20vw, 22rem);
+    font-weight: 900;
+    color: rgba(255,255,255,0.03);
+    pointer-events: none;
+    user-select: none;
+    letter-spacing: -0.02em;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+  }
+
+  .hero-ornament {
+    color: var(--aged-gold);
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    opacity: 0.8;
+    animation: fadeInDown 1.2s ease forwards;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 1.05;
+    margin-bottom: 0.5rem;
+    animation: fadeInUp 1s ease 0.2s both;
+  }
+
+  .hero-title em {
+    color: var(--aged-gold);
+    font-style: italic;
+  }
+
+  .hero-subtitle {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    color: var(--warm-beige);
+    margin-bottom: 3rem;
+    opacity: 0.85;
+    animation: fadeInUp 1s ease 0.4s both;
+  }
+
+  /* ─── SEARCH BAR ─── */
+  .hero-search {
+    position: relative;
+    width: 100%;
+    max-width: 680px;
+    animation: fadeInUp 1s ease 0.6s both;
+  }
+
+  .search-wrapper {
+    display: flex;
+    background: rgba(245,239,227,0.97);
+    border: 2px solid var(--aged-gold);
+    border-radius: 0;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.5);
+  }
+
+  .search-icon {
+    padding: 0 1.2rem;
+    display: flex;
+    align-items: center;
+    color: var(--burnt-sienna);
+    font-size: 1.1rem;
+  }
+
+  #searchInput {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 1rem 0.5rem;
+    font-family: 'Crimson Text', serif;
+    font-size: 1.1rem;
+    color: var(--ink);
+    outline: none;
+  }
+
+  #searchInput::placeholder { color: var(--warm-beige); font-style: italic; }
+
+  .search-btn {
+    background: var(--dark-oak);
+    border: none;
+    color: var(--aged-gold);
+    padding: 0 1.8rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  .search-btn:hover { background: var(--burnt-sienna); }
+
+  .search-hints {
+    display: flex;
+    gap: 0.8rem;
+    margin-top: 0.8rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .hint-tag {
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--warm-beige);
+    padding: 0.25rem 0.8rem;
+    font-size: 0.8rem;
+    font-family: 'Cormorant Garamond', serif;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-radius: 2px;
+  }
+
+  .hint-tag:hover {
+    background: rgba(201,168,76,0.3);
+    color: var(--aged-gold);
+  }
+
+  /* ─── FEATURED ROW (Poet of Week + Poem of Day) ─── */
+  .featured-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border-top: 3px double var(--aged-gold);
+    border-bottom: 3px double var(--aged-gold);
+  }
+
+  .featured-card {
+    padding: 3rem 3.5rem;
+    position: relative;
+    transition: background 0.4s;
+  }
+
+  .featured-card:first-child {
+    background: var(--dark-oak);
+    border-right: 1px solid rgba(201,168,76,0.3);
+  }
+
+  .featured-card:last-child {
+    background: var(--gothic-purple);
+  }
+
+  .featured-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--aged-gold);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .featured-label::before, .featured-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(201,168,76,0.3);
+  }
+
+  .featured-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+  }
+
+  .featured-card h2 em { color: var(--aged-gold); }
+
+  .featured-card .dates {
+    font-size: 0.85rem;
+    color: var(--warm-beige);
+    font-style: italic;
+    margin-bottom: 1rem;
+    opacity: 0.7;
+  }
+
+  .featured-card p {
+    font-family: 'Crimson Text', serif;
+    color: rgba(245,239,227,0.85);
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .featured-card .poem-quote {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--aged-gold);
+    border-left: 3px solid var(--aged-gold);
+    padding-left: 1.2rem;
+    margin: 1rem 0;
+    line-height: 1.6;
+  }
+
+  .read-more {
+    display: inline-block;
+    margin-top: 1.5rem;
+    color: var(--aged-gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    cursor: pointer;
+    transition: border-color 0.3s;
+  }
+
+  .read-more:hover { border-color: var(--aged-gold); }
+
+  /* ─── SECTION HEADERS ─── */
+  .section-header {
+    text-align: center;
+    padding: 4rem 2rem 2.5rem;
+    position: relative;
+  }
+
+  .section-eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--burnt-sienna);
+    margin-bottom: 0.8rem;
+  }
+
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700;
+    color: var(--dark-oak);
+    line-height: 1.15;
+  }
+
+  .section-header h2 em {
+    color: var(--burnt-sienna);
+    font-style: italic;
+  }
+
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 1.2rem;
+  }
+
+  .section-divider::before, .section-divider::after {
+    content: '';
+    width: 80px;
+    height: 1px;
+    background: var(--warm-beige);
+  }
+
+  .divider-diamond {
+    width: 8px;
+    height: 8px;
+    background: var(--aged-gold);
+    transform: rotate(45deg);
+  }
+
+  /* ─── THE ARCHIVE ─── */
+  .archive { padding: 0 2rem 5rem; background: var(--parchment); }
+
+  .era-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5px;
+    background: var(--warm-beige);
+    border: 1.5px solid var(--warm-beige);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .era-card {
+    background: var(--cream);
+    padding: 2.5rem 2rem;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .era-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--era-color, var(--aged-gold));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+
+  .era-card:hover { background: #fff; transform: translateY(-2px); }
+  .era-card:hover::before { transform: scaleX(1); }
+
+  .era-icon {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .era-period {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--faded-rose);
+  }
+
+  .era-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--dark-oak);
+    line-height: 1.2;
+  }
+
+  .era-poets {
+    font-family: 'Crimson Text', serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--burnt-sienna);
+    opacity: 0.8;
+  }
+
+  .era-count {
+    margin-top: auto;
+    font-size: 0.8rem;
+    color: var(--warm-beige);
+    font-family: 'Cormorant Garamond', serif;
+    letter-spacing: 0.1em;
+  }
+
+  /* ─── ANALYSIS LAB ─── */
+  .analysis-lab {
+    padding: 0 2rem 5rem;
+    background: var(--ink);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .analysis-lab .section-header h2 { color: var(--cream); }
+  .analysis-lab .section-header .section-eyebrow { color: var(--aged-gold); opacity: 0.7; }
+
+  .lab-demo {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: rgba(245,239,227,0.04);
+    border: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .poem-header {
+    background: var(--dark-oak);
+    padding: 2rem 3rem;
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .poem-title-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--cream);
+    font-weight: 700;
+  }
+
+  .poem-title-block .author {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    color: var(--aged-gold);
+    font-size: 1.05rem;
+    margin-top: 0.3rem;
+  }
+
+  .poem-meta {
+    text-align: right;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.8rem;
+    color: var(--warm-beige);
+    opacity: 0.7;
+    letter-spacing: 0.1em;
+  }
+
+  .poem-meta span { display: block; margin-bottom: 0.3rem; }
+
+  .analysis-tabs {
+    display: flex;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    overflow-x: auto;
+  }
+
+  .tab-btn {
+    padding: 1rem 1.8rem;
+    background: transparent;
+    border: none;
+    color: rgba(245,239,227,0.5);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+  }
+
+  .tab-btn:hover { color: var(--cream); }
+  .tab-btn.active {
+    color: var(--aged-gold);
+    border-bottom-color: var(--aged-gold);
+    background: rgba(201,168,76,0.05);
+  }
+
+  .tab-content {
+    display: none;
+    padding: 2.5rem 3rem;
+  }
+
+  .tab-content.active { display: block; }
+
+  .poem-text {
+    font-family: 'IM Fell English', serif;
+    color: var(--cream);
+    line-height: 2.2;
+    font-size: 1.05rem;
+  }
+
+  .poem-text .stanza { margin-bottom: 1.5rem; }
+
+  .poem-text .highlighted {
+    background: rgba(201,168,76,0.2);
+    border-bottom: 1px solid var(--aged-gold);
+    cursor: pointer;
+    padding: 0 2px;
+    transition: background 0.2s;
+  }
+
+  .poem-text .highlighted:hover { background: rgba(201,168,76,0.35); }
+
+  .context-block {
+    color: rgba(245,239,227,0.85);
+    font-family: 'Crimson Text', serif;
+  }
+
+  .context-block h4 {
+    font-family: 'Playfair Display', serif;
+    color: var(--aged-gold);
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+  }
+
+  .context-block p { margin-bottom: 1rem; line-height: 1.9; font-size: 1rem; }
+
+  .device-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .device-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 1.2rem;
+    transition: border-color 0.3s;
+  }
+
+  .device-card:hover { border-color: rgba(201,168,76,0.5); }
+
+  .device-tag {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--aged-gold);
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  .device-card h5 {
+    font-family: 'Playfair Display', serif;
+    color: var(--cream);
+    font-size: 1rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .device-card p {
+    font-family: 'Crimson Text', serif;
+    font-size: 0.9rem;
+    color: rgba(245,239,227,0.6);
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  .meter-display {
+    font-family: 'Courier New', monospace;
+    font-size: 1.1rem;
+    line-height: 2.5;
+    color: var(--cream);
+  }
+
+  .meter-display .stressed {
+    color: var(--aged-gold);
+    font-weight: bold;
+    position: relative;
+  }
+
+  .meter-display .stressed::before {
+    content: '′';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.7rem;
+    color: var(--aged-gold);
+  }
+
+  .meter-display .unstressed { color: rgba(245,239,227,0.5); }
+
+  .meter-label {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--aged-gold);
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    margin-top: 0.5rem;
+    opacity: 0.8;
+  }
+
+  /* ─── STUDENT TOOLKIT ─── */
+  .toolkit {
+    padding: 0 2rem 5rem;
+    background: var(--cream);
+  }
+
+  .toolkit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .toolkit-card {
+    background: var(--parchment);
+    border: 1px solid var(--warm-beige);
+    padding: 2.5rem;
+    position: relative;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+
+  .toolkit-card::after {
+    content: attr(data-number);
+    position: absolute;
+    top: 1.5rem;
+    right: 2rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 900;
+    color: var(--warm-beige);
+    line-height: 1;
+    transition: color 0.3s;
+  }
+
+  .toolkit-card:hover {
+    border-color: var(--aged-gold);
+    box-shadow: 0 8px 30px var(--shadow);
+    transform: translateY(-4px);
+  }
+
+  .toolkit-card:hover::after { color: rgba(201,168,76,0.2); }
+
+  .toolkit-icon { font-size: 2rem; margin-bottom: 1rem; }
+
+  .toolkit-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--dark-oak);
+    margin-bottom: 0.8rem;
+  }
+
+  .toolkit-card p {
+    font-family: 'Crimson Text', serif;
+    font-size: 0.95rem;
+    color: var(--rust);
+    line-height: 1.7;
+  }
+
+  .toolkit-items {
+    margin-top: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .toolkit-item {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    color: var(--burnt-sienna);
+    padding: 0.4rem 0.8rem;
+    background: rgba(139,69,19,0.07);
+    border-left: 2px solid var(--aged-gold);
+    letter-spacing: 0.03em;
+  }
+
+  /* ─── PHONETICS SECTION ─── */
+  .phonetics {
+    padding: 0 2rem 5rem;
+    background: var(--dark-oak);
+  }
+
+  .phonetics .section-header h2 { color: var(--cream); }
+  .phonetics .section-header .section-eyebrow { color: var(--aged-gold); }
+
+  .phonetics-demo {
+    max-width: 800px;
+    margin: 0 auto;
+    background: rgba(245,239,227,0.05);
+    border: 1px solid rgba(201,168,76,0.25);
+    padding: 3rem;
+  }
+
+  .audio-player {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 1.5rem 2rem;
+    margin-bottom: 2rem;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  .audio-player:hover { background: rgba(201,168,76,0.15); }
+
+  .play-btn {
+    width: 48px;
+    height: 48px;
+    background: var(--aged-gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  .play-btn:hover { transform: scale(1.1); }
+
+  .audio-info h4 {
+    font-family: 'Playfair Display', serif;
+    color: var(--cream);
+    margin-bottom: 0.3rem;
+  }
+
+  .audio-info p {
+    font-family: 'Crimson Text', serif;
+    font-size: 0.9rem;
+    color: rgba(245,239,227,0.5);
+    font-style: italic;
+  }
+
+  .scansion-demo {
+    margin-top: 1.5rem;
+  }
+
+  .scansion-demo h4 {
+    font-family: 'Playfair Display', serif;
+    color: var(--aged-gold);
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+  }
+
+  .scansion-line {
+    font-family: 'Courier New', monospace;
+    font-size: 1rem;
+    line-height: 3;
+    color: var(--cream);
+    letter-spacing: 0.05em;
+  }
+
+  .scansion-line .s {
+    color: var(--aged-gold);
+    font-weight: bold;
+    text-decoration: overline;
+    text-decoration-color: var(--aged-gold);
+  }
+
+  .scansion-line .u { color: rgba(245,239,227,0.4); }
+
+  .scansion-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(201,168,76,0.6);
+    margin-top: 0.5rem;
+  }
+
+  /* ─── GLOSSARY PREVIEW ─── */
+  .glossary {
+    padding: 0 2rem 5rem;
+    background: var(--parchment);
+  }
+
+  .glossary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1px;
+    background: var(--warm-beige);
+    max-width: 1200px;
+    margin: 0 auto;
+    border: 1px solid var(--warm-beige);
+  }
+
+  .glossary-item {
+    background: var(--cream);
+    padding: 1.8rem;
+    transition: background 0.3s;
+    cursor: pointer;
+  }
+
+  .glossary-item:hover { background: #fff; }
+
+  .term-word {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--dark-oak);
+    font-style: italic;
+    margin-bottom: 0.3rem;
+  }
+
+  .term-pronunciation {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.8rem;
+    color: var(--faded-rose);
+    margin-bottom: 0.7rem;
+    letter-spacing: 0.05em;
+  }
+
+  .term-definition {
+    font-family: 'Crimson Text', serif;
+    font-size: 0.92rem;
+    color: var(--rust);
+    line-height: 1.6;
+  }
+
+  .term-example {
+    margin-top: 0.6rem;
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 0.88rem;
+    color: var(--burnt-sienna);
+    opacity: 0.75;
+    border-top: 1px dashed var(--warm-beige);
+    padding-top: 0.6rem;
+  }
+
+  /* ─── NOTES FEATURE ─── */
+  .notes-feature {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .notes-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--dark-oak);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .notes-text h2 em { color: var(--burnt-sienna); }
+
+  .notes-text p {
+    font-family: 'Crimson Text', serif;
+    color: var(--rust);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    background: var(--dark-oak);
+    color: var(--aged-gold);
+    padding: 0.9rem 2.5rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s;
+    text-decoration: none;
+  }
+
+  .cta-btn:hover {
+    background: var(--burnt-sienna);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(61,31,10,0.3);
+  }
+
+  .notes-mockup {
+    background: var(--cream);
+    border: 1px solid var(--warm-beige);
+    box-shadow: 8px 8px 0 var(--warm-beige);
+    padding: 1.5rem;
+  }
+
+  .note-entry {
+    padding: 1rem;
+    border-bottom: 1px dashed var(--warm-beige);
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .note-marker {
+    width: 24px;
+    height: 24px;
+    background: var(--aged-gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    color: var(--dark-oak);
+    font-weight: bold;
+    flex-shrink: 0;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .note-body { flex: 1; }
+
+  .note-ref {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--faded-rose);
+    margin-bottom: 0.3rem;
+  }
+
+  .note-text {
+    font-family: 'Crimson Text', serif;
+    font-size: 0.92rem;
+    color: var(--rust);
+    line-height: 1.5;
+  }
+
+  .note-add {
+    padding: 1rem;
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+  }
+
+  .note-input {
+    flex: 1;
+    border: 1px dashed var(--warm-beige);
+    background: var(--parchment);
+    padding: 0.6rem 1rem;
+    font-family: 'Crimson Text', serif;
+    font-size: 0.9rem;
+    color: var(--ink);
+    outline: none;
+  }
+
+  .note-submit {
+    background: var(--dark-oak);
+    border: none;
+    color: var(--aged-gold);
+    padding: 0.6rem 1.2rem;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .note-submit:hover { background: var(--burnt-sienna); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--charcoal);
+    border-top: 3px double var(--aged-gold);
+    padding: 3rem 2rem 2rem;
+    color: rgba(245,239,227,0.6);
+  }
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+  }
+
+  .footer-brand .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--aged-gold);
+    margin-bottom: 1rem;
+  }
+
+  .footer-brand p {
+    font-family: 'Crimson Text', serif;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    font-style: italic;
+  }
+
+  .footer-col h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--aged-gold);
+    margin-bottom: 1.2rem;
+  }
+
+  .footer-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .footer-col ul li a {
+    font-family: 'Crimson Text', serif;
+    font-size: 0.9rem;
+    color: rgba(245,239,227,0.5);
+    text-decoration: none;
+    transition: color 0.3s;
+    cursor: pointer;
+  }
+
+  .footer-col ul li a:hover { color: var(--aged-gold); }
+
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 2rem auto 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(201,168,76,0.15);
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    color: rgba(245,239,227,0.3);
+  }
+
+  /* ─── MODAL ─── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(26,15,5,0.85);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--dark-oak);
+    border: 2px solid var(--aged-gold);
+    padding: 3rem;
+    max-width: 500px;
+    width: 90%;
+    position: relative;
+    animation: fadeInUp 0.4s ease;
+  }
+
+  .modal h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    color: var(--warm-beige);
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+  }
+
+  .modal-close:hover { opacity: 1; }
+
+  .modal-input {
+    width: 100%;
+    background: rgba(245,239,227,0.05);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--cream);
+    padding: 0.8rem 1rem;
+    font-family: 'Crimson Text', serif;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    outline: none;
+  }
+
+  .modal-input::placeholder { color: rgba(245,239,227,0.3); font-style: italic; }
+
+  /* ─── SCROLL TO TOP ─── */
+  .scroll-top {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: var(--dark-oak);
+    border: 1px solid var(--aged-gold);
+    color: var(--aged-gold);
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.2rem;
+    z-index: 50;
+    transition: all 0.3s;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+  }
+
+  .scroll-top.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .scroll-top:hover { background: var(--burnt-sienna); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ─── TOOL CARDS ─── */
+  .tool-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: border-color 0.3s, background 0.3s;
+  }
+
+  .tool-card:hover {
+    border-color: rgba(201,168,76,0.45);
+    background: rgba(255,255,255,0.05);
+  }
+
+  .tool-card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .tool-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: rgba(201,168,76,0.15);
+    line-height: 1;
+    flex-shrink: 0;
+    margin-top: -4px;
+  }
+
+  .tool-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(201,168,76,0.6);
+    margin-bottom: 0.2rem;
+  }
+
+  .tool-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--cream);
+    line-height: 1.2;
+  }
+
+  .tool-title em { color: var(--aged-gold); font-style: italic; }
+
+  .tool-badge {
+    margin-left: auto;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.35);
+    color: var(--aged-gold);
+    padding: 0.2rem 0.7rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    flex-shrink: 0;
+    align-self: flex-start;
+  }
+
+  .tool-desc {
+    font-family: 'Crimson Text', serif;
+    font-size: 0.95rem;
+    color: rgba(245,239,227,0.65);
+    line-height: 1.7;
+  }
+
+  .tool-desc em { color: var(--warm-beige); font-style: italic; }
+
+  .tool-inputs {
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+  }
+
+  .tool-input-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .tool-input-group label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(201,168,76,0.7);
+  }
+
+  .tool-input {
+    background: rgba(245,239,227,0.06);
+    border: 1px solid rgba(201,168,76,0.2);
+    color: var(--cream);
+    padding: 0.7rem 1rem;
+    font-family: 'Crimson Text', serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+
+  .tool-input:focus { border-color: rgba(201,168,76,0.55); }
+  .tool-input::placeholder { color: rgba(245,239,227,0.25); font-style: italic; }
+  .tool-input option { background: var(--dark-oak); color: var(--cream); }
+
+  .tool-vs {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 900;
+    color: var(--aged-gold);
+    opacity: 0.5;
+    flex-shrink: 0;
+    padding-top: 1.4rem;
+  }
+
+  .focus-tag {
+    background: rgba(245,239,227,0.04);
+    border: 1px solid rgba(245,239,227,0.12);
+    color: rgba(245,239,227,0.45);
+    padding: 0.25rem 0.7rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+    border-radius: 2px;
+  }
+
+  .focus-tag.active {
+    background: rgba(201,168,76,0.15);
+    border-color: rgba(201,168,76,0.45);
+    color: var(--aged-gold);
+  }
+
+  .focus-tag:hover { border-color: rgba(201,168,76,0.3); color: var(--warm-beige); }
+
+  .tool-btn {
+    background: var(--aged-gold);
+    color: var(--dark-oak);
+    border: none;
+    padding: 0.85rem 1.5rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s;
+    margin-top: auto;
+  }
+
+  .tool-btn:hover {
+    background: var(--burnt-sienna);
+    color: var(--cream);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+  }
+
+  .tool-hint {
+    font-family: 'Crimson Text', serif;
+    font-size: 0.82rem;
+    color: rgba(245,239,227,0.3);
+    font-style: italic;
+  }
+
+  .tool-hint span {
+    color: rgba(201,168,76,0.55);
+    cursor: pointer;
+    border-bottom: 1px dashed rgba(201,168,76,0.3);
+    transition: color 0.2s;
+  }
+
+  .tool-hint span:hover { color: var(--aged-gold); }
+
+  /* ─── TOOL RESULT MODAL ─── */
+  .tool-result-modal {
+    background: var(--charcoal);
+    border: 2px solid rgba(201,168,76,0.3);
+    width: 92%;
+    max-width: 860px;
+    margin: 0 auto 4rem;
+    animation: fadeInUp 0.4s ease;
+    overflow: hidden;
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .trm-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 2rem;
+    background: var(--dark-oak);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    flex-shrink: 0;
+  }
+
+  .trm-header h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--cream);
+    font-size: 1.3rem;
+  }
+
+  .trm-header h3 em { color: var(--aged-gold); font-style: italic; }
+
+  .trm-body {
+    overflow-y: auto;
+    padding: 2rem;
+    flex: 1;
+  }
+
+  .trm-body::-webkit-scrollbar { width: 4px; }
+  .trm-body::-webkit-scrollbar-track { background: transparent; }
+  .trm-body::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.3); }
+
+  /* Compare layout */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    margin-bottom: 2rem;
+    border: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .compare-col {
+    padding: 1.5rem;
+    border-right: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .compare-col:last-child { border-right: none; }
+
+  .compare-col-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--aged-gold);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    font-style: italic;
+  }
+
+  .compare-row {
+    margin-bottom: 1.5rem;
+  }
+
+  .compare-row-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(201,168,76,0.6);
+    margin-bottom: 0.4rem;
+  }
+
+  .compare-row-text {
+    font-family: 'Crimson Text', serif;
+    font-size: 0.95rem;
+    color: rgba(245,239,227,0.75);
+    line-height: 1.7;
+  }
+
+  .compare-row-text strong { color: var(--cream); }
+
+  .compare-verdict {
+    background: rgba(201,168,76,0.07);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-left: 3px solid var(--aged-gold);
+    padding: 1.2rem 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .compare-verdict-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--aged-gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .compare-verdict p {
+    font-family: 'Crimson Text', serif;
+    font-size: 0.98rem;
+    color: rgba(245,239,227,0.8);
+    line-height: 1.75;
+  }
+
+  /* Evolution Timeline */
+  .evo-timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .evo-timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: rgba(201,168,76,0.2);
+  }
+
+  .evo-phase {
+    position: relative;
+    margin-bottom: 2rem;
+  }
+
+  .evo-phase::before {
+    content: '';
+    position: absolute;
+    left: -1.7rem;
+    top: 6px;
+    width: 10px;
+    height: 10px;
+    background: var(--aged-gold);
+    border-radius: 50%;
+    border: 2px solid var(--charcoal);
+  }
+
+  .evo-phase-period {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--aged-gold);
+    opacity: 0.7;
+    margin-bottom: 0.3rem;
+  }
+
+  .evo-phase h4 {
+    font-family: 'Playfair Display', serif;
+    color: var(--cream);
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    font-style: italic;
+  }
+
+  .evo-phase p {
+    font-family: 'Crimson Text', serif;
+    color: rgba(245,239,227,0.72);
+    font-size: 0.95rem;
+    line-height: 1.75;
+  }
+
+  .evo-phase .evo-works {
+    margin-top: 0.6rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .evo-work-tag {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.78rem;
+    color: rgba(201,168,76,0.7);
+    background: rgba(201,168,76,0.07);
+    border: 1px solid rgba(201,168,76,0.18);
+    padding: 0.2rem 0.6rem;
+    font-style: italic;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .evo-work-tag:hover {
+    background: rgba(201,168,76,0.15);
+    color: var(--aged-gold);
+  }
+
+  .evo-summary {
+    background: rgba(201,168,76,0.07);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 1.2rem 1.5rem;
+    margin-top: 0.5rem;
+  }
+
+  .evo-summary p {
+    font-family: 'Crimson Text', serif;
+    font-size: 0.95rem;
+    color: rgba(245,239,227,0.78);
+    line-height: 1.75;
+  }
+
+  /* Essay Builder Output */
+  .essay-section {
+    margin-bottom: 1.8rem;
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    padding-bottom: 1.8rem;
+  }
+
+  .essay-section:last-child { border-bottom: none; }
+
+  .essay-section-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--aged-gold);
+    opacity: 0.7;
+    margin-bottom: 0.6rem;
+  }
+
+  .essay-thesis {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--cream);
+    line-height: 1.7;
+    border-left: 3px solid var(--aged-gold);
+    padding-left: 1.2rem;
+  }
+
+  .essay-para-block {
+    background: rgba(245,239,227,0.03);
+    border: 1px solid rgba(245,239,227,0.07);
+    padding: 1.2rem;
+    margin-bottom: 1rem;
+  }
+
+  .essay-para-block:hover { background: rgba(245,239,227,0.05); }
+
+  .essay-para-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.8rem;
+    color: var(--aged-gold);
+    opacity: 0.6;
+    margin-bottom: 0.4rem;
+    font-style: italic;
+  }
+
+  .essay-para-block p {
+    font-family: 'Crimson Text', serif;
+    font-size: 0.95rem;
+    color: rgba(245,239,227,0.75);
+    line-height: 1.75;
+  }
+
+  .essay-para-block strong { color: var(--cream); }
+
+  .essay-quote {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: rgba(201,168,76,0.75);
+    margin-top: 0.5rem;
+    padding-left: 1rem;
+    border-left: 2px solid rgba(201,168,76,0.25);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .featured-strip { grid-template-columns: 1fr; }
+    .notes-feature { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+    .featured-card { padding: 2rem 1.5rem; }
+    .tab-content { padding: 1.5rem; }
+    .poem-header { flex-direction: column; gap: 1rem; }
+    .poem-meta { text-align: left; }
+    .tool-inputs { flex-direction: column; }
+    .tool-vs { padding-top: 0; }
+    .compare-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-logo" onclick="scrollTo(0,0)">Verse<span>Vantage</span></div>
+  <ul class="nav-links">
+    <li><a href="#archive">The Archive</a></li>
+    <li><a href="#lab">Analysis Lab</a></li>
+    <li><a href="#tools">Student Tools</a></li>
+    <li><a href="#glossary">Glossary</a></li>
+    <li><a href="#quiz">Quiz</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-outline" onclick="openModal()">Sign In</button>
+    <button class="btn-outline" style="background:var(--aged-gold);color:var(--dark-oak);border-color:var(--aged-gold);" onclick="openModal()">Join Free</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-text">VERSE</div>
+  <div class="hero-ornament">✦ ✦ ✦</div>
+  <h1 class="hero-title">Read Deeper.<br><em>Think Sharper.</em></h1>
+  <p class="hero-subtitle">"Poetry is the spontaneous overflow of powerful feelings…"</p>
+
+  <div class="hero-search">
+    <div class="search-wrapper">
+      <div class="search-icon">⌕</div>
+      <input type="text" id="searchInput" placeholder="Search a poem, poet, or stray verse…">
+      <button class="search-btn" onclick="performSearch()">Explore</button>
+    </div>
+    <div class="search-hints">
+      <span class="hint-tag" onclick="setSearch('The Raven')">The Raven — Poe</span>
+      <span class="hint-tag" onclick="setSearch('Ode to a Nightingale')">Ode to a Nightingale</span>
+      <span class="hint-tag" onclick="setSearch('Sonnet 18')">Sonnet 18 — Shakespeare</span>
+      <span class="hint-tag" onclick="setSearch('Iambic Pentameter')">Iambic Pentameter</span>
+      <span class="hint-tag" onclick="setSearch('Romanticism')">Romanticism</span>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED STRIP -->
+<section class="featured-strip">
+  <div class="featured-card">
+    <div class="featured-label">Poet of the Week</div>
+    <h2><em>Edgar Allan</em> Poe</h2>
+    <p class="dates">1809 – 1849 · Gothic · American Romanticism</p>
+    <div class="poem-quote">
+      "Deep into that darkness peering, long I stood there, wondering, fearing…"
+    </div>
+    <p>A master of Gothic atmosphere and musical verse, Poe elevated melancholy into an art form. His work explores obsession, grief, and the beautiful terror of the unknown—essential reading for understanding 19th-century American Romanticism.</p>
+    <span class="read-more">Explore Poe →</span>
+  </div>
+  <div class="featured-card">
+    <div class="featured-label">Poem of the Day</div>
+    <h2><em>Do not go</em> gentle…</h2>
+    <p class="dates">Dylan Thomas · 1947 · Villanelle</p>
+    <div class="poem-quote">
+      "Rage, rage against the dying of the light."
+    </div>
+    <p>Today's analysis focuses on Thomas's defiant villanelle—a meditation on mortality. We dissect the refrain structure, the tension between acceptance and resistance, and the emotional weight of anaphora as a literary device.</p>
+    <span class="read-more">Read Full Analysis →</span>
+  </div>
+</section>
+
+<!-- THE ARCHIVE -->
+<section class="archive reveal" id="archive">
+  <div class="section-header">
+    <p class="section-eyebrow">Literary Periods</p>
+    <h2>The <em>Archive</em></h2>
+    <div class="section-divider"><div class="divider-diamond"></div></div>
+  </div>
+
+  <div class="era-grid">
+    <div class="era-card" style="--era-color:#8b6914;" onclick="alert('Opening Medieval & Old English Archive…')">
+      <div class="era-icon">📜</div>
+      <p class="era-period">c. 450 – 1485</p>
+      <h3>Medieval & Old English</h3>
+      <p class="era-poets">Chaucer, Beowulf Poet, Langland</p>
+      <p class="era-count">42 poems · 8 poets</p>
+    </div>
+    <div class="era-card" style="--era-color:#5a3e7a;" onclick="alert('Opening Renaissance Archive…')">
+      <div class="era-icon">🌹</div>
+      <p class="era-period">1485 – 1660</p>
+      <h3>Renaissance & Sonnets</h3>
+      <p class="era-poets">Shakespeare, Donne, Spenser, Sidney</p>
+      <p class="era-count">128 poems · 24 poets</p>
+    </div>
+    <div class="era-card" style="--era-color:#2d5a3d;" onclick="alert('Opening Neoclassical Archive…')">
+      <div class="era-icon">⚖️</div>
+      <p class="era-period">1660 – 1785</p>
+      <h3>Neoclassical & Restoration</h3>
+      <p class="era-poets">Pope, Dryden, Swift, Gray</p>
+      <p class="era-count">67 poems · 15 poets</p>
+    </div>
+    <div class="era-card" style="--era-color:#7a3b1e;" onclick="alert('Opening Romantic Archive…')">
+      <div class="era-icon">🌊</div>
+      <p class="era-period">1785 – 1850</p>
+      <h3>The Romantic Age</h3>
+      <p class="era-poets">Keats, Shelley, Wordsworth, Byron, Blake</p>
+      <p class="era-count">214 poems · 31 poets</p>
+    </div>
+    <div class="era-card" style="--era-color:#2d1b3d;" onclick="alert('Opening Gothic Archive…')">
+      <div class="era-icon">🦇</div>
+      <p class="era-period">1764 – 1900</p>
+      <h3>Gothic Poetry</h3>
+      <p class="era-poets">Poe, Coleridge, Le Fanu, Radcliffe</p>
+      <p class="era-count">89 poems · 18 poets</p>
+    </div>
+    <div class="era-card" style="--era-color:#4a5e4a;" onclick="alert('Opening Victorian Archive…')">
+      <div class="era-icon">🏛️</div>
+      <p class="era-period">1830 – 1901</p>
+      <h3>Victorian Era</h3>
+      <p class="era-poets">Tennyson, Browning, Hardy, Rossetti</p>
+      <p class="era-count">176 poems · 28 poets</p>
+    </div>
+    <div class="era-card" style="--era-color:#5a3e2b;" onclick="alert('Opening Modernism Archive…')">
+      <div class="era-icon">⚡</div>
+      <p class="era-period">1890 – 1945</p>
+      <h3>Modernism</h3>
+      <p class="era-poets">T.S. Eliot, Yeats, Pound, Owen, Thomas</p>
+      <p class="era-count">153 poems · 35 poets</p>
+    </div>
+    <div class="era-card" style="--era-color:#1a3a4a;" onclick="alert('Opening Postmodern Archive…')">
+      <div class="era-icon">🔮</div>
+      <p class="era-period">1945 – Present</p>
+      <h3>Postmodern & Contemporary</h3>
+      <p class="era-poets">Plath, Hughes, Ginsberg, Heaney</p>
+      <p class="era-count">201 poems · 52 poets</p>
+    </div>
+  </div>
+</section>
+
+<!-- ANALYSIS LAB -->
+<section class="analysis-lab reveal" id="lab">
+  <div class="section-header">
+    <p class="section-eyebrow">Deep Dive Readings</p>
+    <h2>The <em>Analysis Lab</em></h2>
+    <div class="section-divider"><div class="divider-diamond"></div></div>
+  </div>
+
+  <div class="lab-demo">
+    <div class="poem-header">
+      <div class="poem-title-block">
+        <h3>The Raven</h3>
+        <p class="author">Edgar Allan Poe · 1845</p>
+      </div>
+      <div class="poem-meta">
+        <span>108 lines</span>
+        <span>18 stanzas</span>
+        <span>Trochaic Octameter</span>
+        <span>ABCBBB rhyme scheme</span>
+      </div>
+    </div>
+
+    <div class="analysis-tabs">
+      <button class="tab-btn active" onclick="switchTab(this,'text')">📜 Full Text</button>
+      <button class="tab-btn" onclick="switchTab(this,'context')">🏛️ Context</button>
+      <button class="tab-btn" onclick="switchTab(this,'devices')">✦ Literary Devices</button>
+      <button class="tab-btn" onclick="switchTab(this,'structure')">♩ Structure & Meter</button>
+      <button class="tab-btn" onclick="switchTab(this,'symbols')">🦅 Symbolism</button>
+    </div>
+
+    <div class="tab-content active" id="tab-text">
+      <div class="poem-text">
+        <div class="stanza">
+          Once upon a midnight dreary, while I pondered, weak and weary,<br>
+          Over many a <span class="highlighted" title="quaint = unusual, curious">quaint</span> and curious volume of forgotten lore—<br>
+          While I nodded, nearly napping, suddenly there came a tapping,<br>
+          As of someone gently rapping, rapping at my chamber door.
+        </div>
+        <div class="stanza">
+          "'Tis some visitor," I muttered, "tapping at my chamber door—<br>
+          Only this and nothing more."
+        </div>
+        <p style="color:rgba(245,239,227,0.4);font-style:italic;font-size:0.9rem;">— Hover over highlighted words for definitions · Stanzas 3–18 available with full access —</p>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-context">
+      <div class="context-block">
+        <h4>Historical & Biographical Context</h4>
+        <p>Written in 1845 and first published in the <em>New York Evening Mirror</em>, "The Raven" appeared at a turbulent period in Poe's life. His wife, Virginia Clemm, was gravely ill with tuberculosis—a grief that saturates every line of the poem.</p>
+        <p>In his essay <em>"The Philosophy of Composition"</em> (1846), Poe famously claimed the poem was constructed with mathematical precision, choosing "Nevermore" as the refrain because it was the most melancholy word in English. The poem reflects the 19th-century <strong>American Gothic</strong> preoccupation with death, loss, and irrationality.</p>
+        <p>The setting—a scholar's study at midnight—places the narrator in a liminal space between reason and madness, a threshold Poe consistently explored throughout his career.</p>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-devices">
+      <div class="device-grid">
+        <div class="device-card">
+          <span class="device-tag">Alliteration</span>
+          <h5>Consonant Echoes</h5>
+          <p>"While I nodded, <em>n</em>early <em>n</em>apping" — the repeated /n/ creates a drowsy, hypnotic rhythm.</p>
+        </div>
+        <div class="device-card">
+          <span class="device-tag">Anaphora</span>
+          <h5>"Nevermore"</h5>
+          <p>The Raven's single-word refrain is repeated 11 times, building obsessive dread with each recurrence.</p>
+        </div>
+        <div class="device-card">
+          <span class="device-tag">Personification</span>
+          <h5>The Living Bird</h5>
+          <p>The Raven is imbued with prophetic authority, sitting as a judge rather than a simple animal.</p>
+        </div>
+        <div class="device-card">
+          <span class="device-tag">Internal Rhyme</span>
+          <h5>Melodic Interior</h5>
+          <p>"Once upon a <em>midnight dreary</em>, while I pondered, <em>weak and weary</em>" — rhymes within the line create music.</p>
+        </div>
+        <div class="device-card">
+          <span class="device-tag">Onomatopoeia</span>
+          <h5>Sound Imagery</h5>
+          <p>"Tapping," "rapping," "flapping"—the percussive sounds recreate the bird's physical presence.</p>
+        </div>
+        <div class="device-card">
+          <span class="device-tag">Metaphor</span>
+          <h5>The Dark Symbol</h5>
+          <p>The Raven as a metaphor for inescapable grief—a sorrow that settles permanently and refuses to leave.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-structure">
+      <div class="context-block">
+        <h4>Trochaic Octameter</h4>
+        <p>Each line contains 8 trochaic feet (STRESSED + unstressed). This heavy, falling rhythm creates the poem's oppressive, doom-laden atmosphere.</p>
+        <div class="meter-display">
+          <div>
+            <span class="stressed">Once</span> <span class="unstressed">u</span><span class="stressed">pon</span> <span class="unstressed">a</span> <span class="stressed">mid</span><span class="unstressed">night</span> <span class="stressed">drea</span><span class="unstressed">ry,</span>
+            <span class="stressed">while</span> <span class="unstressed">I</span> <span class="stressed">pon</span><span class="unstressed">dered,</span>
+            <span class="stressed">weak</span> <span class="unstressed">and</span> <span class="stressed">wea</span><span class="unstressed">ry</span>
+          </div>
+        </div>
+        <div class="meter-label">/ u / u / u / u — / u / u / u / u</div>
+        <br>
+        <h4 style="margin-top:1.5rem;">Rhyme Scheme: ABCBBB</h4>
+        <p>Each 6-line stanza follows a unique scheme where the B rhyme repeats three times, intensifying the obsessive "Nevermore" refrain. The C and B lines often share internal rhymes, creating a web of interlocking sound.</p>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-symbols">
+      <div class="context-block">
+        <h4>The Raven — Symbol of Eternal Loss</h4>
+        <p>The Raven is not merely a bird; it is the physical embodiment of the narrator's grief for Lenore. Its blackness represents death and the unknown. Its inability to speak beyond "Nevermore" suggests that sorrow offers no comfort—only confirmation of loss.</p>
+        <h4 style="margin-top:1.5rem;">Palladian Bust of Pallas</h4>
+        <p>The Raven perches on a bust of <em>Pallas Athena</em>—goddess of wisdom and reason. This juxtaposition is crucial: the irrational, instinctive darkness of grief sits triumphantly atop human reason and learning.</p>
+        <h4 style="margin-top:1.5rem;">The Chamber at Midnight</h4>
+        <p>December midnight, a scholar's isolated room: the setting mirrors the narrator's psychological state—a mind cut off from the world, trapped in a shrinking circle of lamplight surrounded by encroaching darkness.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     STUDENT TOOLS HUB — 3 AI Tools + Onboarding
+════════════════════════════════════════════════════════════ -->
+<section id="tools" style="background:var(--ink);padding:0 0 5rem;">
+
+  <!-- Onboarding Banner -->
+  <div style="background:linear-gradient(90deg,var(--dark-oak),var(--gothic-purple));border-bottom:1px solid rgba(201,168,76,0.25);padding:1.2rem 2rem;">
+    <div style="max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:2rem;flex-wrap:wrap;">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:0.8rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--aged-gold);">Quick Start Guide</div>
+      <div style="display:flex;gap:1.5rem;flex-wrap:wrap;flex:1;">
+        <div style="display:flex;align-items:center;gap:0.6rem;font-family:'Crimson Text',serif;font-size:0.9rem;color:rgba(245,239,227,0.7);">
+          <span style="background:var(--aged-gold);color:var(--dark-oak);width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:bold;flex-shrink:0;">1</span>
+          Use <strong style="color:var(--cream);">Compare</strong> to pick 2 poems & see side-by-side analysis
+        </div>
+        <div style="display:flex;align-items:center;gap:0.6rem;font-family:'Crimson Text',serif;font-size:0.9rem;color:rgba(245,239,227,0.7);">
+          <span style="background:var(--aged-gold);color:var(--dark-oak);width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:bold;flex-shrink:0;">2</span>
+          Use <strong style="color:var(--cream);">Evolution</strong> to track a poet's style across time
+        </div>
+        <div style="display:flex;align-items:center;gap:0.6rem;font-family:'Crimson Text',serif;font-size:0.9rem;color:rgba(245,239,227,0.7);">
+          <span style="background:var(--aged-gold);color:var(--dark-oak);width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:bold;flex-shrink:0;">3</span>
+          Use <strong style="color:var(--cream);">Essay Builder</strong> to draft your thesis & structure your argument
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-header" style="padding-top:3.5rem;">
+    <p class="section-eyebrow" style="color:rgba(201,168,76,0.7);">AI-Powered Academic Tools</p>
+    <h2 style="color:var(--cream);">Student <em>Power Tools</em></h2>
+    <div class="section-divider"><div class="divider-diamond"></div></div>
+  </div>
+
+  <!-- Tool Cards Row -->
+  <div style="max-width:1200px;margin:0 auto;padding:0 2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:1.5rem;">
+
+    <!-- ── TOOL 1: COMPARE ── -->
+    <div class="tool-card" id="toolCompare">
+      <div class="tool-card-header">
+        <div class="tool-number">01</div>
+        <div>
+          <div class="tool-label">Comparative Analysis</div>
+          <h3 class="tool-title">Poem <em>Comparer</em></h3>
+        </div>
+        <div class="tool-badge">Most Used</div>
+      </div>
+      <p class="tool-desc">Enter two poems and get an instant side-by-side scholarly comparison — themes, tone, devices, structure, and context. Perfect for exam questions that say <em>"Compare and contrast…"</em></p>
+      <div class="tool-inputs">
+        <div class="tool-input-group">
+          <label>Poem / Work A</label>
+          <input type="text" id="compareA" placeholder="e.g. Ozymandias — Shelley" class="tool-input">
+        </div>
+        <div class="tool-vs">VS</div>
+        <div class="tool-input-group">
+          <label>Poem / Work B</label>
+          <input type="text" id="compareB" placeholder="e.g. Ozymandias — Horace Smith" class="tool-input">
+        </div>
+      </div>
+      <div style="margin-top:0.8rem;">
+        <label style="font-family:'Cormorant Garamond',serif;font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(201,168,76,0.7);display:block;margin-bottom:0.5rem;">Focus on (optional)</label>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <span class="focus-tag active" onclick="toggleFocus(this)">Themes</span>
+          <span class="focus-tag" onclick="toggleFocus(this)">Tone & Mood</span>
+          <span class="focus-tag" onclick="toggleFocus(this)">Structure</span>
+          <span class="focus-tag" onclick="toggleFocus(this)">Literary Devices</span>
+          <span class="focus-tag" onclick="toggleFocus(this)">Historical Context</span>
+        </div>
+      </div>
+      <button class="tool-btn" onclick="runCompare()">⚡ Compare Now</button>
+      <div class="tool-hint">💡 Try: <span onclick="quickFill('compareA','The Raven — Poe');quickFill('compareB','Annabel Lee — Poe')">Two Poe poems</span> · <span onclick="quickFill('compareA','Sonnet 18 — Shakespeare');quickFill('compareB','Sonnet 130 — Shakespeare')">Shakespeare Sonnets</span></div>
+    </div>
+
+    <!-- ── TOOL 2: POET EVOLUTION ── -->
+    <div class="tool-card" id="toolEvolution">
+      <div class="tool-card-header">
+        <div class="tool-number">02</div>
+        <div>
+          <div class="tool-label">Developmental Arc</div>
+          <h3 class="tool-title">Poet <em>Evolution</em></h3>
+        </div>
+      </div>
+      <p class="tool-desc">Trace how a poet's voice, themes, and style transformed across their career. Understand the <em>why</em> behind the shift — life events, historical forces, literary influences.</p>
+      <div class="tool-inputs">
+        <div class="tool-input-group" style="flex:1;">
+          <label>Poet Name</label>
+          <input type="text" id="evolutionPoet" placeholder="e.g. W.B. Yeats" class="tool-input">
+        </div>
+      </div>
+      <div style="margin-top:0.8rem;">
+        <label style="font-family:'Cormorant Garamond',serif;font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(201,168,76,0.7);display:block;margin-bottom:0.5rem;">Explore through the lens of</label>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <span class="focus-tag active" onclick="toggleFocus(this)">Poetic Voice</span>
+          <span class="focus-tag" onclick="toggleFocus(this)">Major Themes</span>
+          <span class="focus-tag" onclick="toggleFocus(this)">Political Views</span>
+          <span class="focus-tag" onclick="toggleFocus(this)">Form & Structure</span>
+        </div>
+      </div>
+      <button class="tool-btn" onclick="runEvolution()">⚡ Trace Evolution</button>
+      <div class="tool-hint">💡 Try: <span onclick="quickFill('evolutionPoet','John Keats')">John Keats</span> · <span onclick="quickFill('evolutionPoet','Sylvia Plath')">Sylvia Plath</span> · <span onclick="quickFill('evolutionPoet','T.S. Eliot')">T.S. Eliot</span></div>
+    </div>
+
+    <!-- ── TOOL 3: ESSAY BUILDER ── -->
+    <div class="tool-card" id="toolEssay">
+      <div class="tool-card-header">
+        <div class="tool-number">03</div>
+        <div>
+          <div class="tool-label">Academic Writing</div>
+          <h3 class="tool-title">Essay <em>Builder</em></h3>
+        </div>
+        <div class="tool-badge" style="background:rgba(74,94,74,0.3);border-color:rgba(74,94,74,0.5);color:#8aaa8a;">New</div>
+      </div>
+      <p class="tool-desc">Give it your essay question and the poem(s) — it builds a complete essay framework: a strong thesis, body paragraph structure, and key quotations to use.</p>
+      <div class="tool-inputs" style="flex-direction:column;gap:0.8rem;">
+        <div class="tool-input-group">
+          <label>Your Essay Question</label>
+          <input type="text" id="essayQuestion" placeholder="e.g. How does Keats use imagery to explore mortality?" class="tool-input">
+        </div>
+        <div class="tool-input-group">
+          <label>Poem(s) to Analyse</label>
+          <input type="text" id="essayPoems" placeholder="e.g. Ode to a Nightingale, When I Have Fears" class="tool-input">
+        </div>
+        <div class="tool-input-group">
+          <label>Essay Length</label>
+          <select id="essayLength" class="tool-input" style="cursor:pointer;">
+            <option value="short">Short (500–700 words)</option>
+            <option value="medium" selected>Medium (800–1200 words)</option>
+            <option value="long">Long (1500–2000 words)</option>
+          </select>
+        </div>
+      </div>
+      <button class="tool-btn" onclick="runEssayBuilder()">⚡ Build Essay Framework</button>
+      <div class="tool-hint">💡 Try: <span onclick="quickFill('essayQuestion','How does Poe use sound to create dread?');quickFill('essayPoems','The Raven')">Poe & Sound</span> · <span onclick="quickFill('essayQuestion','Compare the treatment of nature in Romantic poetry');quickFill('essayPoems','Tintern Abbey, Ode to Autumn')">Romantic Nature</span></div>
+    </div>
+
+  </div><!-- end tool grid -->
+</section>
+
+<!-- PHONETICS -->
+<section class="phonetics reveal" id="phonetics">
+  <div class="section-header">
+    <p class="section-eyebrow">Sound & Rhythm</p>
+    <h2>The <em>Phonetics</em> Corner</h2>
+    <div class="section-divider"><div class="divider-diamond"></div></div>
+  </div>
+
+  <div class="phonetics-demo">
+    <div class="audio-player" onclick="alert('Audio playback: The Raven read aloud — full recording coming soon.')">
+      <div class="play-btn">▶</div>
+      <div class="audio-info">
+        <h4>The Raven — Full Recitation</h4>
+        <p>Read by the VerseVantage Audio Library · 8 min 42 sec · American accent</p>
+      </div>
+      <div style="margin-left:auto;font-family:'Cormorant Garamond',serif;font-size:0.8rem;color:rgba(201,168,76,0.5);letter-spacing:0.1em;">8:42</div>
+    </div>
+
+    <div class="scansion-demo">
+      <h4>Scansion Exercise — Mark the Stressed Syllables</h4>
+      <div class="scansion-line">
+        <span class="s">Once</span> <span class="u">up-</span><span class="s">on</span> <span class="u">a</span>
+        <span class="s">mid-</span><span class="u">night</span>
+        <span class="s">drea-</span><span class="u">ry,</span> &nbsp;
+        <span class="s">while</span> <span class="u">I</span>
+        <span class="s">pon-</span><span class="u">dered,</span>
+        <span class="s">weak</span> <span class="u">and</span>
+        <span class="s">wea-</span><span class="u">ry</span>
+      </div>
+      <div class="scansion-label">Gold = Stressed (/) · Faded = Unstressed (u) · Pattern: Trochaic Octameter</div>
+    </div>
+  </div>
+</section>
+
+<!-- STUDENT TOOLKIT -->
+<section class="toolkit reveal" id="toolkit">
+  <div class="section-header">
+    <p class="section-eyebrow">Academic Resources</p>
+    <h2>Student <em>Toolkit</em></h2>
+    <div class="section-divider"><div class="divider-diamond"></div></div>
+  </div>
+
+  <div class="toolkit-grid">
+    <div class="toolkit-card" data-number="01" onclick="alert('Opening Literary Glossary…')">
+      <div class="toolkit-icon">📖</div>
+      <h3>Literary Terms Glossary</h3>
+      <p>Comprehensive definitions of poetic and literary devices, with examples drawn directly from canonical texts.</p>
+      <div class="toolkit-items">
+        <div class="toolkit-item">Metaphor, Simile, Allegory</div>
+        <div class="toolkit-item">Oxymoron, Paradox, Irony</div>
+        <div class="toolkit-item">Personification, Synecdoche</div>
+        <div class="toolkit-item">Enjambment, Caesura, Volta</div>
+      </div>
+    </div>
+    <div class="toolkit-card" data-number="02" onclick="alert('Opening Translation Lab…')">
+      <div class="toolkit-icon">🌐</div>
+      <h3>Translation Lab</h3>
+      <p>A dedicated space for translating English poetry into Arabic while preserving its spirit, musicality, and imagery.</p>
+      <div class="toolkit-items">
+        <div class="toolkit-item">Poetic vs. Literal translation</div>
+        <div class="toolkit-item">Preserving metre in Arabic</div>
+        <div class="toolkit-item">Handling untranslatable imagery</div>
+      </div>
+    </div>
+    <div class="toolkit-card" data-number="03" onclick="alert('Opening Exam Question Bank…')">
+      <div class="toolkit-icon">📝</div>
+      <h3>Exam Question Bank</h3>
+      <p>University-style critical analysis questions aligned with common exam formats, with model answer frameworks.</p>
+      <div class="toolkit-items">
+        <div class="toolkit-item">Close reading questions</div>
+        <div class="toolkit-item">Comparative essay prompts</div>
+        <div class="toolkit-item">Contextual analysis tasks</div>
+        <div class="toolkit-item">Unseen poem challenges</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GLOSSARY — AI POWERED -->
+<section class="glossary reveal" id="glossary">
+  <div class="section-header">
+    <p class="section-eyebrow">Terms & Definitions</p>
+    <h2>Literary <em>Glossary</em></h2>
+    <div class="section-divider"><div class="divider-diamond"></div></div>
+    <p style="font-family:'Crimson Text',serif;color:var(--rust);font-size:1rem;margin-top:0.8rem;">Search any literary term — get a full scholarly definition with examples instantly.</p>
+  </div>
+
+  <!-- Glossary Search -->
+  <div style="max-width:600px;margin:0 auto 2.5rem;padding:0 2rem;">
+    <div class="search-wrapper" style="border-color:var(--warm-beige);">
+      <div class="search-icon" style="color:var(--burnt-sienna);">⌕</div>
+      <input type="text" id="glossaryInput" placeholder="e.g. Caesura, Bildungsroman, Free Verse…"
+        style="flex:1;border:none;background:transparent;padding:0.9rem 0.5rem;font-family:'Crimson Text',serif;font-size:1.05rem;color:var(--ink);outline:none;"
+        onkeydown="if(event.key==='Enter') lookupTerm()">
+      <button class="search-btn" style="background:var(--dark-oak);" onclick="lookupTerm()">Look Up</button>
+    </div>
+    <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:0.8rem;">
+      <span class="hint-tag" style="color:var(--rust);border-color:var(--warm-beige);background:transparent;" onclick="glossaryQuick('Caesura')">Caesura</span>
+      <span class="hint-tag" style="color:var(--rust);border-color:var(--warm-beige);background:transparent;" onclick="glossaryQuick('Bildungsroman')">Bildungsroman</span>
+      <span class="hint-tag" style="color:var(--rust);border-color:var(--warm-beige);background:transparent;" onclick="glossaryQuick('Pathetic Fallacy')">Pathetic Fallacy</span>
+      <span class="hint-tag" style="color:var(--rust);border-color:var(--warm-beige);background:transparent;" onclick="glossaryQuick('In Medias Res')">In Medias Res</span>
+      <span class="hint-tag" style="color:var(--rust);border-color:var(--warm-beige);background:transparent;" onclick="glossaryQuick('Catharsis')">Catharsis</span>
+    </div>
+  </div>
+
+  <!-- Glossary Result Box -->
+  <div id="glossaryResult" style="display:none;max-width:800px;margin:0 auto 2rem;padding:0 2rem;">
+    <div style="background:var(--cream);border:1px solid var(--warm-beige);border-left:4px solid var(--aged-gold);padding:2rem;">
+      <div id="glossaryResultInner"></div>
+    </div>
+  </div>
+  <div id="glossaryLoading" style="display:none;text-align:center;padding:1.5rem;">
+    <div class="spinner" style="margin:0 auto;border-color:rgba(139,69,19,0.15);border-top-color:var(--burnt-sienna);"></div>
+  </div>
+
+  <!-- Static starter cards -->
+  <div class="glossary-grid">
+    <div class="glossary-item" onclick="glossaryQuick('Oxymoron')">
+      <div class="term-word">Oxymoron</div>
+      <div class="term-pronunciation">/ˌɒk.sɪˈmɔː.rɒn/</div>
+      <div class="term-definition">Two contradictory terms placed together to create a striking paradox.</div>
+      <div class="term-example">e.g. "O loving hate!" — Romeo and Juliet</div>
+    </div>
+    <div class="glossary-item" onclick="glossaryQuick('Personification')">
+      <div class="term-word">Personification</div>
+      <div class="term-pronunciation">/pəˌsɒn.ɪ.fɪˈkeɪ.ʃən/</div>
+      <div class="term-definition">Attributing human qualities or behaviours to non-human entities.</div>
+      <div class="term-example">e.g. "Death, be not proud" — John Donne</div>
+    </div>
+    <div class="glossary-item" onclick="glossaryQuick('Enjambment')">
+      <div class="term-word">Enjambment</div>
+      <div class="term-pronunciation">/ɪnˈdʒæm.mənt/</div>
+      <div class="term-definition">A sentence continuing past a line break without pause, creating forward momentum.</div>
+      <div class="term-example">e.g. Keats, "Ode to a Nightingale" stanza IV</div>
+    </div>
+    <div class="glossary-item" onclick="glossaryQuick('Volta')">
+      <div class="term-word">Volta</div>
+      <div class="term-pronunciation">/ˈvɒl.tə/</div>
+      <div class="term-definition">The "turn" in a sonnet — a shift in argument, mood, or perspective.</div>
+      <div class="term-example">e.g. Sonnet 18, line 9: "But thy eternal summer shall not fade"</div>
+    </div>
+    <div class="glossary-item" onclick="glossaryQuick('Sibilance')">
+      <div class="term-word">Sibilance</div>
+      <div class="term-pronunciation">/ˈsɪb.ɪ.ləns/</div>
+      <div class="term-definition">Repeated /s/ or /sh/ sounds creating a hissing or whispering effect.</div>
+      <div class="term-example">e.g. "Season of mists and mellow fruitfulness" — Keats</div>
+    </div>
+    <div class="glossary-item" onclick="glossaryQuick('Onomatopoeia')">
+      <div class="term-word">Onomatopoeia</div>
+      <div class="term-pronunciation">/ˌɒn.ə.mæt.əˈpiː.ə/</div>
+      <div class="term-definition">Words whose pronunciation imitates the sound they describe.</div>
+      <div class="term-example">e.g. "buzz," "hiss," "rapping at my chamber door"</div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ MODE -->
+<section id="quiz" style="background:var(--gothic-purple);padding:0 0 5rem;">
+  <div class="section-header" style="padding-top:3.5rem;">
+    <p class="section-eyebrow" style="color:rgba(201,168,76,0.6);">Test Your Knowledge</p>
+    <h2 style="color:var(--cream);">Quiz <em>Mode</em></h2>
+    <div class="section-divider"><div class="divider-diamond"></div></div>
+    <p style="font-family:'Crimson Text',serif;color:rgba(245,239,227,0.6);font-size:1rem;margin-top:0.8rem;">Choose a poem — the AI generates real exam-style questions and grades your answers.</p>
+  </div>
+
+  <div style="max-width:700px;margin:0 auto;padding:0 2rem;" id="quizSetup">
+    <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(201,168,76,0.2);padding:2.5rem;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem;">
+        <div>
+          <label class="tool-input-group" style="font-family:'Cormorant Garamond',serif;font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(201,168,76,0.7);display:block;margin-bottom:0.5rem;">Poem / Topic</label>
+          <input type="text" id="quizPoem" class="tool-input" placeholder="e.g. Ozymandias — Shelley">
+        </div>
+        <div>
+          <label style="font-family:'Cormorant Garamond',serif;font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(201,168,76,0.7);display:block;margin-bottom:0.5rem;">Difficulty</label>
+          <select id="quizLevel" class="tool-input" style="cursor:pointer;">
+            <option value="foundation">Foundation — Year 1</option>
+            <option value="intermediate" selected>Intermediate — Year 2</option>
+            <option value="advanced">Advanced — Masters Level</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-bottom:1.5rem;">
+        <label style="font-family:'Cormorant Garamond',serif;font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(201,168,76,0.7);display:block;margin-bottom:0.6rem;">Question Type</label>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <span class="focus-tag active" onclick="toggleFocus(this)">Literary Devices</span>
+          <span class="focus-tag active" onclick="toggleFocus(this)">Themes & Meaning</span>
+          <span class="focus-tag" onclick="toggleFocus(this)">Historical Context</span>
+          <span class="focus-tag" onclick="toggleFocus(this)">Structure & Form</span>
+          <span class="focus-tag" onclick="toggleFocus(this)">Close Reading</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+        <span class="hint-tag" style="color:rgba(201,168,76,0.6);border-color:rgba(201,168,76,0.25);" onclick="document.getElementById('quizPoem').value='The Raven — Poe'">The Raven</span>
+        <span class="hint-tag" style="color:rgba(201,168,76,0.6);border-color:rgba(201,168,76,0.25);" onclick="document.getElementById('quizPoem').value='Ozymandias — Shelley'">Ozymandias</span>
+        <span class="hint-tag" style="color:rgba(201,168,76,0.6);border-color:rgba(201,168,76,0.25);" onclick="document.getElementById('quizPoem').value='Sonnet 18 — Shakespeare'">Sonnet 18</span>
+        <span class="hint-tag" style="color:rgba(201,168,76,0.6);border-color:rgba(201,168,76,0.25);" onclick="document.getElementById('quizPoem').value='Ode to Autumn — Keats'">Ode to Autumn</span>
+      </div>
+      <button class="tool-btn" style="width:100%;" onclick="startQuiz()">⚡ Generate Quiz</button>
+    </div>
+  </div>
+
+  <!-- Quiz Questions Area -->
+  <div id="quizArea" style="display:none;max-width:700px;margin:2rem auto 0;padding:0 2rem;"></div>
+</section>
+
+<!-- NOTES FEATURE -->
+<section style="background:var(--parchment);">
+  <div class="notes-feature reveal">
+    <div class="notes-text">
+      <h2>Your Personal <em>Annotation</em> Space</h2>
+      <p>Every poem on VerseVantage becomes your own working manuscript. Add margin notes, track your interpretations, and build a private library of insights as you study.</p>
+      <p>Your annotations are saved to your account and travel with you across every device—your thoughts, preserved like ink on parchment.</p>
+      <button class="cta-btn" onclick="openModal()">Create Your Scholar's Account</button>
+    </div>
+    <div class="notes-mockup">
+      <div class="note-entry">
+        <div class="note-marker">1</div>
+        <div class="note-body">
+          <div class="note-ref">The Raven · Line 3</div>
+          <div class="note-text">The triple repetition of "rapping, tapping, rapping" mirrors the narrator's escalating anxiety. Each repetition feels louder despite identical volume.</div>
+        </div>
+      </div>
+      <div class="note-entry">
+        <div class="note-marker">2</div>
+        <div class="note-body">
+          <div class="note-ref">Ode to Autumn · Line 1</div>
+          <div class="note-text">"Season of mists" — sibilance creates hushed, reverent tone. Personification of Autumn as a female figure connects to Keats's recurring goddess imagery.</div>
+        </div>
+      </div>
+      <div class="note-add">
+        <input type="text" class="note-input" placeholder="Add a note on this line…" id="noteInput">
+        <button class="note-submit" onclick="addNote()">+ Save</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo">VerseVantage</div>
+      <p style="font-style:italic;">"Where every poem is a door, and every analysis is a key.<br>Built for the scholar who reads between the lines."</p>
+      <div style="margin-top:1.5rem;display:flex;gap:0.8rem;">
+        <div style="width:32px;height:32px;background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.3);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:0.85rem;color:var(--aged-gold);">𝕏</div>
+        <div style="width:32px;height:32px;background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.3);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:0.85rem;color:var(--aged-gold);">in</div>
+        <div style="width:32px;height:32px;background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.3);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:0.85rem;color:var(--aged-gold);">✉</div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#archive">The Archive</a></li>
+        <li><a href="#lab">Analysis Lab</a></li>
+        <li><a href="#archive">Poet Profiles</a></li>
+        <li><a href="#archive">Era Timelines</a></li>
+        <li><a href="#archive">Gothic Corner</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Study Tools</h4>
+      <ul>
+        <li><a href="#glossary">Literary Glossary</a></li>
+        <li><a href="#phonetics">Phonetics Lab</a></li>
+        <li><a href="#quiz">Quiz Mode</a></li>
+        <li><a href="#tools">Essay Builder</a></li>
+        <li><a href="#tools">Poem Comparer</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Account</h4>
+      <ul>
+        <li><a onclick="openModal()">Sign In</a></li>
+        <li><a onclick="openModal()">Join Free</a></li>
+        <li><a>Scholar Pro</a></li>
+        <li><a>For Universities</a></li>
+        <li><a>Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2025 VerseVantage · For the Scholar in Every Reader · Made with ink &amp; intention
+  </div>
+</footer>
+
+<!-- SCROLL TOP -->
+<div class="scroll-top" id="scrollTop" onclick="scrollTo({top:0,behavior:'smooth'})">↑</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <h3>Welcome, Scholar</h3>
+    <input type="email" class="modal-input" placeholder="Your email address…">
+    <input type="password" class="modal-input" placeholder="Password…">
+    <button class="cta-btn" style="width:100%;text-align:center;" onclick="closeModal()">Enter the Archive</button>
+    <p style="margin-top:1rem;font-family:'Crimson Text',serif;font-size:0.85rem;color:rgba(245,239,227,0.4);text-align:center;font-style:italic;">No account yet? <span style="color:var(--aged-gold);cursor:pointer;">Create one free →</span></p>
+  </div>
+</div>
+
+<script>
+  // ─── TAB SWITCHING ───
+  function switchTab(btn, tabId) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + tabId).classList.add('active');
+  }
+
+  // ─── SEARCH HELPERS ───
+  function setSearch(val) {
+    document.getElementById('searchInput').value = val;
+    document.getElementById('searchInput').focus();
+  }
+
+  function performSearch() {
+    const val = document.getElementById('searchInput').value.trim();
+    if (val) openSearchModal(val);
+  }
+
+  document.getElementById('searchInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') performSearch();
+  });
+
+  // ─── LOGIN MODAL ───
+  function openModal() { document.getElementById('modal').classList.add('open'); }
+  function closeModal() { document.getElementById('modal').classList.remove('open'); }
+  function closeModalOutside(e) { if (e.target === document.getElementById('modal')) closeModal(); }
+
+  // ─── NOTES ───
+  function addNote() {
+    const input = document.getElementById('noteInput');
+    if (!input.value.trim()) return;
+    const mockup = input.closest('.notes-mockup');
+    const entry = document.createElement('div');
+    entry.className = 'note-entry';
+    const num = mockup.querySelectorAll('.note-entry').length + 1;
+    entry.innerHTML = `
+      <div class="note-marker">${num}</div>
+      <div class="note-body">
+        <div class="note-ref">My Note · Just now</div>
+        <div class="note-text">${input.value}</div>
+      </div>`;
+    input.parentElement.before(entry);
+    input.value = '';
+  }
+
+  // ─── SCROLL TOP ───
+  window.addEventListener('scroll', () => {
+    const btn = document.getElementById('scrollTop');
+    if (window.scrollY > 400) btn.classList.add('visible');
+    else btn.classList.remove('visible');
+  });
+
+  // ─── REVEAL ON SCROLL ───
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // ══════════════════════════════════════════
+  //  AI-POWERED SEARCH MODAL
+  // ══════════════════════════════════════════
+  let currentQuery = '';
+
+  function openSearchModal(query) {
+    currentQuery = query;
+    document.getElementById('searchModal').classList.add('open');
+    document.getElementById('searchModalTitle').textContent = `"${query}"`;
+    document.getElementById('searchResultsBody').innerHTML = '';
+    document.getElementById('searchLoading').style.display = 'flex';
+    document.getElementById('searchError').style.display = 'none';
+    fetchPoetryAnalysis(query);
+  }
+
+  function closeSearchModal() {
+    document.getElementById('searchModal').classList.remove('open');
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeSearchModal();
+  });
+
+  async function fetchPoetryAnalysis(query) {
+    const prompt = `You are VerseVantage, a scholarly literary analysis platform for university students of English Literature.
+
+The student searched for: "${query}"
+
+Determine if this is:
+- A specific POEM title (e.g. "The Raven", "Ozymandias")
+- A POET name (e.g. "Keats", "Sylvia Plath")
+- A LITERARY TERM (e.g. "Iambic Pentameter", "Metaphor")
+- A VERSE/LINE (a fragment of a poem)
+- A THEME or PERIOD (e.g. "Romanticism", "Gothic Poetry")
+
+Respond ONLY with a valid JSON object (no markdown, no backticks, no preamble). Use this exact structure:
+
+{
+  "type": "poem|poet|term|verse|theme",
+  "title": "Main title to display",
+  "subtitle": "Author name / period / definition subtitle",
+  "era": "Literary period (e.g. Romanticism, Victorian, Gothic)",
+  "year": "Year written or born-died",
+  "overview": "2-3 sentence engaging overview for a university student",
+  "sections": [
+    {
+      "label": "Historical Context",
+      "icon": "🏛️",
+      "content": "2-3 sentences about historical/biographical context"
+    },
+    {
+      "label": "Literary Devices",
+      "icon": "✦",
+      "content": "List 3-4 key literary devices with brief examples from the work. Format: DeviceName: explanation with example."
+    },
+    {
+      "label": "Key Themes",
+      "icon": "🔑",
+      "content": "2-3 main themes explored, each explained in 1-2 sentences"
+    },
+    {
+      "label": "Structure & Form",
+      "icon": "♩",
+      "content": "Describe meter, rhyme scheme, stanza form, and how structure reinforces meaning"
+    },
+    {
+      "label": "Famous Lines",
+      "icon": "📜",
+      "content": "2-3 most famous or significant lines from the work, each with a brief explanation of their importance"
+    }
+  ],
+  "examTip": "One concise exam strategy tip for analyzing this in a university essay",
+  "relatedWorks": ["Title — Author", "Title — Author", "Title — Author"]
+}
+
+If the query is a poet, adapt the sections to cover their biography, major works, signature style, influence, and key poems.
+If it is a literary term, explain it thoroughly with multiple examples.
+Be academically authoritative but accessible to undergraduate students.`;
+
+    try {
+      const response = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model: "claude-sonnet-4-20250514",
+          max_tokens: 1000,
+          messages: [{ role: "user", content: prompt }]
+        })
+      });
+
+      const data = await response.json();
+      const raw = data.content.map(i => i.text || '').join('');
+      const clean = raw.replace(/```json|```/g, '').trim();
+      const result = JSON.parse(clean);
+      renderResults(result);
+    } catch (err) {
+      document.getElementById('searchLoading').style.display = 'none';
+      document.getElementById('searchError').style.display = 'block';
+      console.error(err);
+    }
+  }
+
+  function renderResults(r) {
+    document.getElementById('searchLoading').style.display = 'none';
+
+    const eraColors = {
+      'Romanticism': '#7a3b1e',
+      'Gothic': '#2d1b3d',
+      'Victorian': '#4a5e4a',
+      'Modernism': '#1a3a4a',
+      'Renaissance': '#5a3e7a',
+      'Medieval': '#8b6914',
+      'Contemporary': '#3a4a5a',
+    };
+    const eraColor = Object.entries(eraColors).find(([k]) => r.era && r.era.includes(k))?.[1] || '#8b4513';
+
+    const html = `
+      <div class="sr-hero">
+        <div class="sr-badge" style="background:${eraColor}20;border-color:${eraColor}60;color:${eraColor}aa">
+          ${r.era || 'English Literature'} · ${r.year || ''}
+        </div>
+        <h2 class="sr-title">${r.title}</h2>
+        <p class="sr-subtitle">${r.subtitle}</p>
+        <p class="sr-overview">${r.overview}</p>
+      </div>
+
+      <div class="sr-sections">
+        ${r.sections.map(s => `
+          <div class="sr-section">
+            <div class="sr-section-head">
+              <span class="sr-icon">${s.icon}</span>
+              <h4>${s.label}</h4>
+            </div>
+            <div class="sr-section-body">${formatContent(s.content)}</div>
+          </div>
+        `).join('')}
+      </div>
+
+      ${r.examTip ? `
+      <div class="sr-exam-tip">
+        <span class="sr-tip-label">📌 Exam Strategy</span>
+        <p>${r.examTip}</p>
+      </div>` : ''}
+
+      ${r.relatedWorks && r.relatedWorks.length ? `
+      <div class="sr-related">
+        <h4>Related Works</h4>
+        <div class="sr-related-list">
+          ${r.relatedWorks.map(w => `
+            <span class="sr-related-item" onclick="openSearchModal('${w.replace(/'/g,"\\'")}')">
+              ${w} →
+            </span>
+          `).join('')}
+        </div>
+      </div>` : ''}
+    `;
+
+    document.getElementById('searchResultsBody').innerHTML = html;
+  }
+
+  function formatContent(text) {
+    // Bold device names before colons
+    return text
+      .replace(/([A-Z][a-zA-Z ]+):/g, '<strong>$1</strong>:')
+      .replace(/\n/g, '<br>');
+  }
+</script>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SEARCH RESULTS MODAL -->
+<!-- ══════════════════════════════════════════ -->
+<div class="modal-overlay" id="searchModal" onclick="closeSearchModalOutside(event)" style="align-items:flex-start;padding-top:5vh;overflow-y:auto;">
+  <div class="search-result-modal">
+    <div class="srm-header">
+      <div>
+        <p class="srm-eyebrow">Search Results for</p>
+        <h3 id="searchModalTitle" style="font-family:'Playfair Display',serif;color:var(--cream);font-size:1.6rem;margin-top:0.2rem;"></h3>
+      </div>
+      <button class="modal-close" style="position:static;font-size:1.8rem;" onclick="closeSearchModal()">×</button>
+    </div>
+
+    <!-- Loading -->
+    <div id="searchLoading" style="display:flex;flex-direction:column;align-items:center;padding:4rem 2rem;gap:1.5rem;">
+      <div class="spinner"></div>
+      <p style="font-family:'IM Fell English',serif;font-style:italic;color:rgba(245,239,227,0.5);font-size:1rem;">
+        Consulting the archive…
+      </p>
+    </div>
+
+    <!-- Error -->
+    <div id="searchError" style="display:none;padding:3rem;text-align:center;">
+      <p style="font-family:'Crimson Text',serif;color:var(--faded-rose);font-size:1.1rem;font-style:italic;">
+        The archive could not retrieve this entry. Please try again.
+      </p>
+      <button onclick="fetchPoetryAnalysis(currentQuery)" style="margin-top:1.5rem;" class="cta-btn">Retry</button>
+    </div>
+
+    <!-- Results -->
+    <div id="searchResultsBody"></div>
+
+    <!-- Search again -->
+    <div class="srm-search-again">
+      <div class="search-wrapper" style="max-width:100%;">
+        <div class="search-icon">⌕</div>
+        <input type="text" id="searchModalInput" placeholder="Search another poem or poet…"
+          style="flex:1;border:none;background:transparent;padding:0.9rem 0.5rem;font-family:'Crimson Text',serif;font-size:1rem;color:var(--ink);outline:none;"
+          onkeydown="if(event.key==='Enter'){openSearchModal(this.value.trim())}">
+        <button class="search-btn" onclick="openSearchModal(document.getElementById('searchModalInput').value.trim())">Search</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+/* ─── SEARCH MODAL ─── */
+.search-result-modal {
+  background: var(--dark-oak);
+  border: 2px solid rgba(201,168,76,0.35);
+  width: 90%;
+  max-width: 760px;
+  margin: 0 auto 4rem;
+  animation: fadeInUp 0.4s ease;
+  overflow: hidden;
+}
+
+.srm-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 2rem 2.5rem 1.5rem;
+  border-bottom: 1px solid rgba(201,168,76,0.2);
+  background: rgba(0,0,0,0.2);
+}
+
+.srm-eyebrow {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(201,168,76,0.6);
+}
+
+/* ─── RESULTS BODY ─── */
+.sr-hero {
+  padding: 2rem 2.5rem;
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+}
+
+.sr-badge {
+  display: inline-block;
+  border: 1px solid;
+  padding: 0.25rem 0.9rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  margin-bottom: 1rem;
+}
+
+.sr-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  color: var(--cream);
+  line-height: 1.15;
+  margin-bottom: 0.4rem;
+}
+
+.sr-subtitle {
+  font-family: 'IM Fell English', serif;
+  font-style: italic;
+  color: var(--aged-gold);
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  opacity: 0.85;
+}
+
+.sr-overview {
+  font-family: 'Crimson Text', serif;
+  color: rgba(245,239,227,0.8);
+  font-size: 1.05rem;
+  line-height: 1.85;
+}
+
+.sr-sections {
+  display: flex;
+  flex-direction: column;
+}
+
+.sr-section {
+  padding: 1.6rem 2.5rem;
+  border-bottom: 1px solid rgba(201,168,76,0.1);
+  transition: background 0.3s;
+}
+
+.sr-section:hover { background: rgba(255,255,255,0.02); }
+
+.sr-section-head {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.8rem;
+}
+
+.sr-icon { font-size: 1rem; }
+
+.sr-section-head h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--aged-gold);
+}
+
+.sr-section-body {
+  font-family: 'Crimson Text', serif;
+  font-size: 1rem;
+  color: rgba(245,239,227,0.78);
+  line-height: 1.85;
+}
+
+.sr-section-body strong { color: var(--cream); font-weight: 600; }
+
+.sr-exam-tip {
+  margin: 0 2.5rem 1.5rem;
+  background: rgba(201,168,76,0.08);
+  border: 1px solid rgba(201,168,76,0.25);
+  border-left: 3px solid var(--aged-gold);
+  padding: 1.2rem 1.5rem;
+}
+
+.sr-tip-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--aged-gold);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.sr-exam-tip p {
+  font-family: 'Crimson Text', serif;
+  font-size: 0.95rem;
+  color: rgba(245,239,227,0.75);
+  line-height: 1.7;
+}
+
+.sr-related {
+  padding: 1.5rem 2.5rem 2rem;
+  border-top: 1px solid rgba(201,168,76,0.15);
+}
+
+.sr-related h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(201,168,76,0.6);
+  margin-bottom: 1rem;
+}
+
+.sr-related-list { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+.sr-related-item {
+  background: rgba(245,239,227,0.05);
+  border: 1px solid rgba(201,168,76,0.2);
+  color: var(--warm-beige);
+  padding: 0.4rem 1rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.03em;
+}
+
+.sr-related-item:hover {
+  border-color: var(--aged-gold);
+  color: var(--aged-gold);
+  background: rgba(201,168,76,0.08);
+}
+
+.srm-search-again {
+  padding: 1.5rem 2.5rem;
+  border-top: 1px solid rgba(201,168,76,0.2);
+  background: rgba(0,0,0,0.15);
+}
+
+/* ─── SPINNER ─── */
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 2px solid rgba(201,168,76,0.15);
+  border-top-color: var(--aged-gold);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+</style>
+
+<script>
+function closeSearchModalOutside(e) {
+  if (e.target === document.getElementById('searchModal')) closeSearchModal();
+}
+</script>
+<!-- ══════════════════════════════════════════════════════════
+     GLOSSARY + QUIZ JAVASCRIPT
+════════════════════════════════════════════════════════════ -->
+<script>
+// ─── GLOSSARY AI LOOKUP ───
+function glossaryQuick(term) {
+  document.getElementById('glossaryInput').value = term;
+  lookupTerm();
+}
+
+async function lookupTerm() {
+  const term = document.getElementById('glossaryInput').value.trim();
+  if (!term) return;
+  document.getElementById('glossaryResult').style.display = 'none';
+  document.getElementById('glossaryLoading').style.display = 'block';
+  window.scrollTo({ top: document.getElementById('glossary').offsetTop - 80, behavior: 'smooth' });
+
+  const prompt = `You are a literary scholar at VerseVantage. Define this literary term for a university student: "${term}"
+
+Respond ONLY with valid JSON (no markdown, no backticks):
+{
+  "term": "${term}",
+  "pronunciation": "IPA pronunciation if applicable",
+  "type": "e.g. Figure of Speech / Narrative Device / Poetic Form / Rhetorical Device",
+  "definition": "Clear, authoritative 2-3 sentence definition",
+  "examples": [
+    { "text": "A real or representative example", "source": "Author / Work" },
+    { "text": "Another example", "source": "Author / Work" }
+  ],
+  "effect": "What effect does this device create? Why do writers use it? 1-2 sentences.",
+  "examTip": "One sentence on how to write about this device in an exam or essay"
+}`;
+
+  try {
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 600,
+        messages: [{ role: "user", content: prompt }]
+      })
+    });
+    const data = await res.json();
+    const raw = data.content.map(i => i.text || '').join('').replace(/```json|```/g, '').trim();
+    const r = JSON.parse(raw);
+
+    document.getElementById('glossaryLoading').style.display = 'none';
+    document.getElementById('glossaryResult').style.display = 'block';
+    document.getElementById('glossaryResultInner').innerHTML = `
+      <div style="display:flex;align-items:baseline;gap:1rem;margin-bottom:0.3rem;flex-wrap:wrap;">
+        <div style="font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--dark-oak);font-style:italic;">${r.term}</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:0.9rem;color:var(--faded-rose);">${r.pronunciation || ''}</div>
+        <div style="margin-left:auto;font-family:'Cormorant Garamond',serif;font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--burnt-sienna);opacity:0.7;">${r.type}</div>
+      </div>
+      <div style="font-family:'Crimson Text',serif;font-size:1.05rem;color:var(--rust);line-height:1.8;margin-bottom:1.2rem;">${r.definition}</div>
+      <div style="margin-bottom:1rem;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--burnt-sienna);margin-bottom:0.6rem;">Examples</div>
+        ${r.examples.map(ex => `
+          <div style="padding:0.6rem 0;border-bottom:1px dashed var(--warm-beige);">
+            <div style="font-family:'IM Fell English',serif;font-style:italic;color:var(--ink);font-size:1rem;">"${ex.text}"</div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:0.8rem;color:var(--faded-rose);margin-top:0.2rem;">— ${ex.source}</div>
+          </div>`).join('')}
+      </div>
+      <div style="background:rgba(139,69,19,0.06);border-left:3px solid var(--warm-beige);padding:0.8rem 1rem;margin-bottom:0.8rem;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--burnt-sienna);margin-bottom:0.3rem;">Effect & Purpose</div>
+        <div style="font-family:'Crimson Text',serif;font-size:0.95rem;color:var(--rust);">${r.effect}</div>
+      </div>
+      <div style="font-family:'Crimson Text',serif;font-size:0.88rem;font-style:italic;color:var(--faded-rose);">📌 Exam tip: ${r.examTip}</div>
+    `;
+  } catch(e) {
+    document.getElementById('glossaryLoading').style.display = 'none';
+  }
+}
+
+// ─── QUIZ MODE ───
+let quizData = null;
+let quizAnswers = {};
+
+async function startQuiz() {
+  const poem = document.getElementById('quizPoem').value.trim();
+  if (!poem) { alert('Please enter a poem or topic for the quiz.'); return; }
+  const level = document.getElementById('quizLevel').value;
+  const types = [...document.querySelectorAll('#quiz .focus-tag.active')].map(t => t.textContent).join(', ');
+
+  document.getElementById('quizSetup').style.opacity = '0.5';
+  document.getElementById('quizArea').style.display = 'block';
+  document.getElementById('quizArea').innerHTML = `
+    <div style="display:flex;flex-direction:column;align-items:center;padding:3rem;gap:1rem;">
+      <div class="spinner" style="border-color:rgba(201,168,76,0.15);border-top-color:var(--aged-gold);"></div>
+      <p style="font-family:'IM Fell English',serif;font-style:italic;color:rgba(245,239,227,0.4);">Composing your quiz…</p>
+    </div>`;
+
+  const levelMap = { foundation: 'first-year undergraduate', intermediate: 'second-year undergraduate', advanced: 'Masters level' };
+
+  const prompt = `You are a university English Literature professor at VerseVantage creating an exam quiz.
+
+Poem/Topic: "${poem}"
+Difficulty: ${levelMap[level]}
+Question types to include: ${types || 'Literary Devices, Themes'}
+
+Generate 4 questions. Mix short-answer and multiple-choice.
+
+Respond ONLY with valid JSON (no markdown, no backticks):
+{
+  "poem": "${poem}",
+  "level": "${level}",
+  "questions": [
+    {
+      "id": 1,
+      "type": "multiple_choice",
+      "question": "The question text",
+      "options": ["Option A", "Option B", "Option C", "Option D"],
+      "correct": 0,
+      "explanation": "Why this answer is correct — 2-3 sentences of scholarly explanation"
+    },
+    {
+      "id": 2,
+      "type": "short_answer",
+      "question": "The question text",
+      "modelAnswer": "A model answer of 2-4 sentences a student should aim to match",
+      "keyPoints": ["Key point 1", "Key point 2", "Key point 3"]
+    }
+  ]
+}
+Alternate between multiple_choice and short_answer. Make questions genuinely challenging for the level.`;
+
+  try {
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 1000,
+        messages: [{ role: "user", content: prompt }]
+      })
+    });
+    const data = await res.json();
+    const raw = data.content.map(i => i.text || '').join('').replace(/```json|```/g, '').trim();
+    quizData = JSON.parse(raw);
+    quizAnswers = {};
+    renderQuiz();
+    document.getElementById('quizSetup').style.opacity = '1';
+  } catch(e) {
+    document.getElementById('quizArea').innerHTML = `<p style="font-family:'Crimson Text',serif;color:var(--faded-rose);text-align:center;padding:2rem;">Could not load quiz. Please try again.</p>`;
+    document.getElementById('quizSetup').style.opacity = '1';
+  }
+}
+
+function renderQuiz() {
+  const q = quizData;
+  let html = `
+    <div style="margin-bottom:1.5rem;">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(201,168,76,0.6);margin-bottom:0.3rem;">Quiz on</div>
+      <h3 style="font-family:'Playfair Display',serif;color:var(--cream);font-size:1.4rem;font-style:italic;">${q.poem}</h3>
+    </div>`;
+
+  q.questions.forEach((question, qi) => {
+    html += `<div class="quiz-q" id="qq-${qi}" style="background:rgba(255,255,255,0.04);border:1px solid rgba(201,168,76,0.15);padding:1.8rem;margin-bottom:1.2rem;">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(201,168,76,0.5);margin-bottom:0.6rem;">Question ${qi + 1} · ${question.type === 'multiple_choice' ? 'Multiple Choice' : 'Short Answer'}</div>
+      <p style="font-family:'Crimson Text',serif;font-size:1.05rem;color:var(--cream);line-height:1.7;margin-bottom:1.2rem;">${question.question}</p>`;
+
+    if (question.type === 'multiple_choice') {
+      html += `<div style="display:flex;flex-direction:column;gap:0.6rem;" id="opts-${qi}">`;
+      question.options.forEach((opt, oi) => {
+        html += `<div class="quiz-option" id="opt-${qi}-${oi}" onclick="selectOption(${qi},${oi})"
+          style="padding:0.8rem 1.2rem;border:1px solid rgba(201,168,76,0.2);cursor:pointer;font-family:'Crimson Text',serif;color:rgba(245,239,227,0.75);font-size:0.95rem;transition:all 0.2s;display:flex;align-items:center;gap:0.8rem;">
+          <span style="width:22px;height:22px;border:1px solid rgba(201,168,76,0.3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.7rem;color:rgba(201,168,76,0.5);flex-shrink:0;">${String.fromCharCode(65+oi)}</span>
+          ${opt}
+        </div>`;
+      });
+      html += `</div>`;
+    } else {
+      html += `<textarea id="sa-${qi}" placeholder="Write your answer here…"
+        style="width:100%;background:rgba(245,239,227,0.05);border:1px solid rgba(201,168,76,0.2);color:var(--cream);padding:1rem;font-family:'Crimson Text',serif;font-size:1rem;resize:vertical;min-height:100px;outline:none;line-height:1.7;"
+        onkeyup="quizAnswers[${qi}]=this.value"></textarea>`;
+    }
+
+    html += `<div id="feedback-${qi}" style="display:none;margin-top:1rem;padding:1rem 1.2rem;border-left:3px solid var(--aged-gold);background:rgba(201,168,76,0.07);font-family:'Crimson Text',serif;font-size:0.95rem;color:rgba(245,239,227,0.8);line-height:1.7;"></div>
+    </div>`;
+  });
+
+  html += `<button class="tool-btn" style="width:100%;margin-top:0.5rem;" onclick="submitQuiz()">✓ Submit &amp; Get Feedback</button>
+    <div id="quizScore" style="display:none;margin-top:1.5rem;text-align:center;padding:2rem;background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.25);">
+      <div style="font-family:'Playfair Display',serif;font-size:3rem;color:var(--aged-gold);" id="scoreNum"></div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:0.8rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(201,168,76,0.6);margin-top:0.3rem;">Your Score</div>
+      <div style="font-family:'Crimson Text',serif;color:rgba(245,239,227,0.6);font-style:italic;margin-top:0.8rem;" id="scoreMsg"></div>
+      <button class="tool-btn" style="margin-top:1.2rem;" onclick="startQuiz()">Try Another Quiz →</button>
+    </div>`;
+
+  document.getElementById('quizArea').innerHTML = html;
+  document.getElementById('quizArea').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function selectOption(qi, oi) {
+  document.querySelectorAll(`#opts-${qi} .quiz-option`).forEach(o => {
+    o.style.borderColor = 'rgba(201,168,76,0.2)';
+    o.style.background = 'transparent';
+    o.style.color = 'rgba(245,239,227,0.75)';
+  });
+  const sel = document.getElementById(`opt-${qi}-${oi}`);
+  sel.style.borderColor = 'rgba(201,168,76,0.6)';
+  sel.style.background = 'rgba(201,168,76,0.12)';
+  sel.style.color = 'var(--cream)';
+  quizAnswers[qi] = oi;
+}
+
+function submitQuiz() {
+  let score = 0;
+  let mcTotal = 0;
+
+  quizData.questions.forEach((question, qi) => {
+    const fb = document.getElementById(`feedback-${qi}`);
+    fb.style.display = 'block';
+
+    if (question.type === 'multiple_choice') {
+      mcTotal++;
+      const chosen = quizAnswers[qi];
+      const correct = question.correct;
+      if (chosen === correct) {
+        score++;
+        fb.style.borderLeftColor = '#8aaa8a';
+        fb.style.background = 'rgba(74,94,74,0.1)';
+        fb.innerHTML = `<strong style="color:#8aaa8a;">✓ Correct!</strong> ${question.explanation}`;
+        document.getElementById(`opt-${qi}-${correct}`).style.background = 'rgba(74,94,74,0.15)';
+        document.getElementById(`opt-${qi}-${correct}`).style.borderColor = '#8aaa8a';
+      } else {
+        fb.style.borderLeftColor = 'var(--faded-rose)';
+        fb.style.background = 'rgba(155,107,107,0.08)';
+        let msg = `<strong style="color:var(--faded-rose);">✗ Not quite.</strong> The correct answer is <strong>${question.options[correct]}</strong>.<br><br>${question.explanation}`;
+        if (chosen !== undefined) {
+          document.getElementById(`opt-${qi}-${chosen}`).style.background = 'rgba(155,107,107,0.1)';
+          document.getElementById(`opt-${qi}-${chosen}`).style.borderColor = 'var(--faded-rose)';
+        }
+        document.getElementById(`opt-${qi}-${correct}`).style.background = 'rgba(74,94,74,0.12)';
+        document.getElementById(`opt-${qi}-${correct}`).style.borderColor = '#8aaa8a';
+        fb.innerHTML = msg;
+      }
+    } else {
+      // Short answer — show model answer
+      fb.style.borderLeftColor = 'var(--aged-gold)';
+      fb.style.background = 'rgba(201,168,76,0.07)';
+      fb.innerHTML = `<strong style="color:var(--aged-gold);">Model Answer:</strong><br><em style="color:rgba(245,239,227,0.65);">${question.modelAnswer}</em>
+        <div style="margin-top:0.8rem;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(201,168,76,0.6);margin-bottom:0.4rem;">Key Points to Include</div>
+          <ul style="padding-left:1.2rem;display:flex;flex-direction:column;gap:0.3rem;">
+            ${question.keyPoints.map(p => `<li style="font-size:0.9rem;color:rgba(245,239,227,0.65);">${p}</li>`).join('')}
+          </ul>
+        </div>`;
+    }
+  });
+
+  const pct = mcTotal > 0 ? Math.round((score / mcTotal) * 100) : null;
+  document.getElementById('quizScore').style.display = 'block';
+  document.getElementById('scoreNum').textContent = pct !== null ? `${score}/${mcTotal}` : '✓';
+  document.getElementById('scoreMsg').textContent = pct === null
+    ? 'Review the model answers above and compare with your responses.'
+    : pct === 100 ? 'Perfect score! Outstanding scholarly work.'
+    : pct >= 75 ? 'Strong performance — review the explanations above.'
+    : pct >= 50 ? 'Good effort. Study the feedback and try again.'
+    : 'Keep studying — read the explanations carefully.';
+
+  document.getElementById('quizScore').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+</script>
+════════════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="toolModal" onclick="closeToolModalOutside(event)" style="align-items:flex-start;padding-top:4vh;overflow-y:auto;">
+  <div class="tool-result-modal">
+    <div class="trm-header">
+      <h3 id="toolModalTitle">Results</h3>
+      <button class="modal-close" style="position:static;font-size:1.8rem;color:var(--warm-beige);background:none;border:none;cursor:pointer;opacity:0.6;" onclick="closeToolModal()">×</button>
+    </div>
+    <div class="trm-body" id="toolModalBody">
+      <div id="toolLoading" style="display:flex;flex-direction:column;align-items:center;padding:4rem 2rem;gap:1.5rem;">
+        <div class="spinner"></div>
+        <p style="font-family:'IM Fell English',serif;font-style:italic;color:rgba(245,239,227,0.4);font-size:1rem;" id="toolLoadingMsg">Consulting the archive…</p>
+      </div>
+      <div id="toolError" style="display:none;padding:2rem;text-align:center;">
+        <p style="font-family:'Crimson Text',serif;color:var(--faded-rose);">Something went wrong. Please try again.</p>
+      </div>
+      <div id="toolResults"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+//  TOOL UTILITIES
+// ══════════════════════════════════════════
+function toggleFocus(el) { el.classList.toggle('active'); }
+
+function quickFill(id, val) {
+  document.getElementById(id).value = val;
+  document.getElementById(id).focus();
+}
+
+function getActiveFocusTags(card) {
+  return [...card.querySelectorAll('.focus-tag.active')].map(t => t.textContent).join(', ');
+}
+
+function openToolModal(title, loadingMsg) {
+  document.getElementById('toolModal').classList.add('open');
+  document.getElementById('toolModalTitle').innerHTML = title;
+  document.getElementById('toolLoading').style.display = 'flex';
+  document.getElementById('toolLoadingMsg').textContent = loadingMsg || 'Consulting the archive…';
+  document.getElementById('toolError').style.display = 'none';
+  document.getElementById('toolResults').innerHTML = '';
+}
+
+function closeToolModal() { document.getElementById('toolModal').classList.remove('open'); }
+function closeToolModalOutside(e) { if (e.target === document.getElementById('toolModal')) closeToolModal(); }
+
+function showToolError() {
+  document.getElementById('toolLoading').style.display = 'none';
+  document.getElementById('toolError').style.display = 'block';
+}
+
+async function callClaude(prompt) {
+  const res = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model: "claude-sonnet-4-20250514",
+      max_tokens: 1000,
+      messages: [{ role: "user", content: prompt }]
+    })
+  });
+  const data = await res.json();
+  const raw = data.content.map(i => i.text || '').join('');
+  return raw.replace(/```json|```/g, '').trim();
+}
+
+// ══════════════════════════════════════════
+//  TOOL 1 — COMPARE
+// ══════════════════════════════════════════
+async function runCompare() {
+  const a = document.getElementById('compareA').value.trim();
+  const b = document.getElementById('compareB').value.trim();
+  if (!a || !b) { alert('Please enter both poems / works to compare.'); return; }
+  const focus = getActiveFocusTags(document.getElementById('toolCompare'));
+
+  openToolModal(`Comparing <em>${a}</em> &amp; <em>${b}</em>`, 'Building comparative analysis…');
+
+  const prompt = `You are a university-level English Literature scholar at VerseVantage.
+
+Compare these two works for a student:
+Work A: "${a}"
+Work B: "${b}"
+Focus areas: ${focus || 'Themes, Tone, Literary Devices, Structure'}
+
+Respond ONLY with valid JSON (no markdown, no backticks):
+
+{
+  "workA": "${a}",
+  "workB": "${b}",
+  "rows": [
+    {
+      "label": "Themes",
+      "a": "2-3 sentences on main themes in Work A",
+      "b": "2-3 sentences on main themes in Work B"
+    },
+    {
+      "label": "Tone & Mood",
+      "a": "Describe the overall tone/mood of Work A",
+      "b": "Describe the overall tone/mood of Work B"
+    },
+    {
+      "label": "Key Literary Devices",
+      "a": "2-3 main devices used in Work A with brief examples",
+      "b": "2-3 main devices used in Work B with brief examples"
+    },
+    {
+      "label": "Structure & Form",
+      "a": "Describe the structure, meter, and form of Work A",
+      "b": "Describe the structure, meter, and form of Work B"
+    },
+    {
+      "label": "Historical Context",
+      "a": "Brief context for Work A — when, why, what was happening",
+      "b": "Brief context for Work B — when, why, what was happening"
+    }
+  ],
+  "similarities": "2-3 sentences on what these two works share",
+  "key_difference": "The single most significant difference between these two works, explained in 2-3 sentences",
+  "examTip": "One practical exam tip for a student writing a comparison essay on these two works"
+}`;
+
+  try {
+    const raw = await callClaude(prompt);
+    const r = JSON.parse(raw);
+    document.getElementById('toolLoading').style.display = 'none';
+
+    let html = `<div class="compare-grid">
+      <div class="compare-col"><div class="compare-col-title">${r.workA}</div>`;
+    r.rows.forEach(row => {
+      html += `<div class="compare-row"><div class="compare-row-label">${row.label}</div><div class="compare-row-text">${row.a}</div></div>`;
+    });
+    html += `</div><div class="compare-col"><div class="compare-col-title">${r.workB}</div>`;
+    r.rows.forEach(row => {
+      html += `<div class="compare-row"><div class="compare-row-label">${row.label}</div><div class="compare-row-text">${row.b}</div></div>`;
+    });
+    html += `</div></div>`;
+
+    html += `<div class="compare-verdict">
+      <div class="compare-verdict-label">✦ What They Share</div>
+      <p>${r.similarities}</p>
+    </div>
+    <div class="compare-verdict" style="margin-top:0.8rem;border-left-color:var(--faded-rose);">
+      <div class="compare-verdict-label" style="color:var(--faded-rose);">Key Difference</div>
+      <p>${r.key_difference}</p>
+    </div>
+    <div class="compare-verdict" style="margin-top:0.8rem;border-left-color:var(--sage);">
+      <div class="compare-verdict-label" style="color:#8aaa8a;">📌 Exam Tip</div>
+      <p>${r.examTip}</p>
+    </div>`;
+
+    document.getElementById('toolResults').innerHTML = html;
+  } catch(e) { showToolError(); }
+}
+
+// ══════════════════════════════════════════
+//  TOOL 2 — EVOLUTION
+// ══════════════════════════════════════════
+async function runEvolution() {
+  const poet = document.getElementById('evolutionPoet').value.trim();
+  if (!poet) { alert('Please enter a poet name.'); return; }
+  const focus = getActiveFocusTags(document.getElementById('toolEvolution'));
+
+  openToolModal(`The Evolution of <em>${poet}</em>`, 'Tracing the poetic arc…');
+
+  const prompt = `You are a university-level English Literature scholar at VerseVantage.
+
+Trace the literary evolution of the poet: "${poet}"
+Focus lens: ${focus || 'Poetic Voice, Major Themes, Form & Structure'}
+
+Respond ONLY with valid JSON (no markdown, no backticks):
+
+{
+  "poet": "${poet}",
+  "lifespan": "birth–death years",
+  "overview": "2-sentence overview of this poet's significance",
+  "phases": [
+    {
+      "period": "e.g. Early Career (1815–1817)",
+      "title": "Short evocative phase title",
+      "description": "2-3 sentences describing this phase of their work — what changed, what they were exploring",
+      "keyWorks": ["Work 1", "Work 2", "Work 3"],
+      "style": "One sentence on the dominant style/form of this period"
+    },
+    {
+      "period": "Middle / Mature Period",
+      "title": "Phase title",
+      "description": "Description",
+      "keyWorks": ["Work 1", "Work 2"],
+      "style": "Style summary"
+    },
+    {
+      "period": "Late / Final Period",
+      "title": "Phase title",
+      "description": "Description",
+      "keyWorks": ["Work 1", "Work 2"],
+      "style": "Style summary"
+    }
+  ],
+  "turningPoint": "The single most important moment or event that changed this poet's writing, in 2 sentences",
+  "legacy": "2 sentences on this poet's lasting influence on English Literature"
+}
+
+Provide 3–4 phases appropriate for this poet's career length.`;
+
+  try {
+    const raw = await callClaude(prompt);
+    const r = JSON.parse(raw);
+    document.getElementById('toolLoading').style.display = 'none';
+
+    let html = `<div style="margin-bottom:1.5rem;">
+      <p style="font-family:'IM Fell English',serif;font-style:italic;font-size:1rem;color:rgba(245,239,227,0.6);">${r.lifespan}</p>
+      <p style="font-family:'Crimson Text',serif;color:rgba(245,239,227,0.78);font-size:1rem;line-height:1.8;margin-top:0.5rem;">${r.overview}</p>
+    </div>
+    <div class="evo-timeline">`;
+
+    r.phases.forEach(phase => {
+      html += `<div class="evo-phase">
+        <div class="evo-phase-period">${phase.period}</div>
+        <h4>${phase.title}</h4>
+        <p>${phase.description}</p>
+        <p style="margin-top:0.4rem;font-style:italic;font-size:0.9rem;color:rgba(201,168,76,0.6);">${phase.style}</p>
+        <div class="evo-works">
+          ${phase.keyWorks.map(w => `<span class="evo-work-tag" onclick="openSearchModal('${w.replace(/'/g,"\\'")} ${r.poet}')">${w}</span>`).join('')}
+        </div>
+      </div>`;
+    });
+
+    html += `</div>
+    <div class="evo-summary" style="margin-top:1rem;">
+      <div class="compare-verdict-label" style="color:var(--aged-gold);font-family:'Cormorant Garamond',serif;font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:0.5rem;">⚡ The Turning Point</div>
+      <p>${r.turningPoint}</p>
+    </div>
+    <div class="evo-summary" style="margin-top:0.8rem;border-left:3px solid #8aaa8a;">
+      <div class="compare-verdict-label" style="color:#8aaa8a;font-family:'Cormorant Garamond',serif;font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:0.5rem;">Literary Legacy</div>
+      <p>${r.legacy}</p>
+    </div>`;
+
+    document.getElementById('toolResults').innerHTML = html;
+  } catch(e) { showToolError(); }
+}
+
+// ══════════════════════════════════════════
+//  TOOL 3 — ESSAY BUILDER
+// ══════════════════════════════════════════
+async function runEssayBuilder() {
+  const question = document.getElementById('essayQuestion').value.trim();
+  const poems = document.getElementById('essayPoems').value.trim();
+  const length = document.getElementById('essayLength').value;
+  if (!question || !poems) { alert('Please enter your essay question and the poem(s).'); return; }
+
+  openToolModal('Essay <em>Framework</em>', 'Building your essay structure…');
+
+  const lengthMap = { short: '500–700 words', medium: '800–1200 words', long: '1500–2000 words' };
+
+  const prompt = `You are an expert English Literature tutor at VerseVantage, helping a university student structure a literary essay.
+
+Essay Question: "${question}"
+Poem(s) / Works: "${poems}"
+Target Length: ${lengthMap[length]}
+
+Respond ONLY with valid JSON (no markdown, no backticks):
+
+{
+  "question": "${question}",
+  "thesis": "A strong, arguable thesis statement that directly answers the question in 1-2 sentences. This should be opinionated and specific, not vague.",
+  "intro_guide": "2-3 sentences guiding the student on what to include in the introduction — context, brief poem info, and how to end with the thesis",
+  "body_paragraphs": [
+    {
+      "number": 1,
+      "topic": "The paragraph's main argument/point",
+      "argument": "2-3 sentences explaining what this paragraph should argue",
+      "suggested_quote": "A real or plausible line from the poem that supports this point",
+      "analysis_hint": "How the student should analyze this quote — what device/effect to focus on"
+    },
+    {
+      "number": 2,
+      "topic": "Second paragraph argument",
+      "argument": "Explanation",
+      "suggested_quote": "Supporting quote",
+      "analysis_hint": "Analysis hint"
+    },
+    {
+      "number": 3,
+      "topic": "Third paragraph argument",
+      "argument": "Explanation",
+      "suggested_quote": "Supporting quote",
+      "analysis_hint": "Analysis hint"
+    }
+  ],
+  "conclusion_guide": "2 sentences on what the conclusion should do — synthesise, not summarise, and return to the thesis with new understanding",
+  "dos": ["Do 1", "Do 2", "Do 3"],
+  "donts": ["Don't 1", "Don't 2"]
+}
+
+For longer essays, provide 4-5 body paragraphs. Make the advice specific and academic.`;
+
+  try {
+    const raw = await callClaude(prompt);
+    const r = JSON.parse(raw);
+    document.getElementById('toolLoading').style.display = 'none';
+
+    let html = `
+    <div class="essay-section">
+      <div class="essay-section-label">Your Essay Question</div>
+      <p style="font-family:'Crimson Text',serif;color:rgba(245,239,227,0.6);font-style:italic;">"${r.question}"</p>
+    </div>
+
+    <div class="essay-section">
+      <div class="essay-section-label">✦ Thesis Statement</div>
+      <div class="essay-thesis">${r.thesis}</div>
+      <p style="font-family:'Crimson Text',serif;font-size:0.85rem;color:rgba(245,239,227,0.4);margin-top:0.7rem;font-style:italic;">Start your essay with this argument. Every paragraph should connect back to this thesis.</p>
+    </div>
+
+    <div class="essay-section">
+      <div class="essay-section-label">Introduction Guide</div>
+      <p style="font-family:'Crimson Text',serif;color:rgba(245,239,227,0.72);font-size:0.95rem;line-height:1.75;">${r.intro_guide}</p>
+    </div>
+
+    <div class="essay-section">
+      <div class="essay-section-label">Body Paragraphs — Point by Point</div>
+      ${r.body_paragraphs.map(p => `
+        <div class="essay-para-block">
+          <div class="essay-para-num">Paragraph ${p.number}</div>
+          <p><strong>${p.topic}</strong></p>
+          <p style="margin-top:0.5rem;">${p.argument}</p>
+          <div class="essay-quote">"${p.suggested_quote}"</div>
+          <p style="margin-top:0.6rem;font-style:italic;color:rgba(245,239,227,0.5);font-size:0.88rem;">💡 ${p.analysis_hint}</p>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="essay-section">
+      <div class="essay-section-label">Conclusion Guide</div>
+      <p style="font-family:'Crimson Text',serif;color:rgba(245,239,227,0.72);font-size:0.95rem;line-height:1.75;">${r.conclusion_guide}</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+      <div class="compare-verdict" style="border-left-color:#8aaa8a;">
+        <div class="compare-verdict-label" style="color:#8aaa8a;">✅ Do This</div>
+        <ul style="font-family:'Crimson Text',serif;font-size:0.92rem;color:rgba(245,239,227,0.72);padding-left:1.2rem;display:flex;flex-direction:column;gap:0.4rem;">
+          ${r.dos.map(d => `<li>${d}</li>`).join('')}
+        </ul>
+      </div>
+      <div class="compare-verdict" style="border-left-color:var(--faded-rose);">
+        <div class="compare-verdict-label" style="color:var(--faded-rose);">❌ Avoid This</div>
+        <ul style="font-family:'Crimson Text',serif;font-size:0.92rem;color:rgba(245,239,227,0.72);padding-left:1.2rem;display:flex;flex-direction:column;gap:0.4rem;">
+          ${r.donts.map(d => `<li>${d}</li>`).join('')}
+        </ul>
+      </div>
+    </div>`;
+
+    document.getElementById('toolResults').innerHTML = html;
+  } catch(e) { showToolError(); }
+}
+</script>
+</body>
+</html>
